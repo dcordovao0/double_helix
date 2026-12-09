@@ -210,11 +210,10 @@ def generate_figure5():
     for nu in range(6):
         col = f'Lz_{nu+1}'
         if col in df.columns:
-            ax.plot(k, df[col], color=band_colors[nu], linewidth=1.5, label=f'$\\nu={nu+1}$')
+            ax.plot(k, df[col], color=band_colors[nu], linewidth=1.5)
     
     ax.set_xlabel('$k$ (1/nm)')
     ax.set_ylabel('$L_z^{\\mathrm{it}}$ ($\\hbar$)')
-    ax.legend(fontsize=9, loc='upper right')
     ax.grid(True, alpha=0.3)
     ax.axhline(y=0, color='k', linestyle='-', alpha=0.3)
     ax.axvline(x=0, color='k', linestyle=':', alpha=0.3)
