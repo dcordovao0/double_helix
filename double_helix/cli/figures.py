@@ -223,6 +223,32 @@ def generate_figure6():
 
 
 # ============================================================
+# FIGURE 7: Atomic conductivity vs T (vertical 3-panel)
+# ============================================================
+def generate_figure7():
+    print("Generating Figure 7: Atomic conductivity vs T...")
+    df = pd.read_csv('/home/dcordova/double_helix/double_helix/data/atomic_conductivity_T.csv')
+    T = df['T'].values
+    
+    fig, axes = plt.subplots(3, 1, figsize=(4.5, 8.5))
+    
+    for i, (ax, component, label) in enumerate(zip(axes, 
+        ['sigma_r', 'sigma_phi', 'sigma_z'],
+        ['$\\sigma^{(2)}_r$', '$\\sigma^{(2)}_{\\phi}$', '$\\sigma^{(2)}_z$'])):
+        
+        ax.plot(T, df[component], 'k-', linewidth=1.5)
+        ax.set_xlabel('$T$ (K)')
+        ax.set_ylabel(f'{label} (a.u.)')
+        ax.grid(True, alpha=0.3)
+        add_panel_label(ax, chr(97+i))
+    
+    plt.tight_layout()
+    plt.savefig('/home/dcordova/double_helix/Figures/fig_atomic_conductivity_T.pdf', dpi=300, bbox_inches='tight')
+    plt.savefig('/home/dcordova/double_helix/Figures/fig_atomic_conductivity_T.png', dpi=300, bbox_inches='tight')
+    plt.close()
+
+
+# ============================================================
 # MAIN
 # ============================================================
 def main():
@@ -238,11 +264,11 @@ def main():
     generate_figure3()
     generate_figure5()
     generate_figure6()
+    generate_figure7()
     
     print("=" * 60)
     print("ALL MATPLOTLIB FIGURES GENERATED")
     print("=" * 60)
-    print("Figure 6 (combined response) will be generated as TikZ")
 
 
 if __name__ == '__main__':

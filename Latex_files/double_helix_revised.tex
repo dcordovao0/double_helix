@@ -198,7 +198,7 @@ Expanding this determinant yields a sixth-degree polynomial in energy $P_6(E, k)
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\linewidth]{Figures/fig_band_structure.pdf}
-    \caption{Electronic band structure of the fully coupled six-band B-DNA double-helix model. Panel (a) isolates the lowest energy states: $\nu=1$ (blue), $\nu=2$ (red), corresponding primarily to the longitudinal $p_z$ orbitals. Panel (b) details the remaining higher-energy manifolds: $\nu=3$ (green), $\nu=4$ (orange), $\nu=5$ (purple), $\nu=6$ (cyan), dominated by hybridized transverse modes. The structural and compositional asymmetry lifts the degeneracies of the corresponding symmetric model. Bands regenerated from the unified SK parameter set; eigenvalues at $\Gamma$ and zone boundary updated.}
+    \caption{Electronic band structure of the fully coupled six-band B-DNA double-helix model. Panel (a) isolates the lowest energy states: $\nu=1$ (blue), $\nu=2$ (red), corresponding primarily to the longitudinal $p_z$ orbitals. Panel (b) details the remaining higher-energy manifolds: $\nu=3$ (green), $\nu=4$ (orange), $\nu=5$ (purple), $\nu=6$ (cyan), dominated by hybridized transverse modes. The structural and compositional asymmetry lifts the degeneracies of the corresponding symmetric model. Bands from the unified SK parameter set; eigenvalues at $\Gamma$ and zone boundary.}
     \label{fig:band_structure}
 \end{figure}
 
@@ -324,6 +324,15 @@ v_{\nu}(k)\,\langle \hat L_{\alpha}\rangle_{\nu}(k)
 \end{figure}
 
 Figure~\ref{fig:edelstein_response} shows the temperature dependence of the three components of the linear atomic orbital Edelstein susceptibility. For all components, the absolute magnitude decreases monotonically with increasing temperature due to thermal broadening of the Fermi surface. The different decay scales reflect the distinct orbital sectors sampled at the corresponding chemical potentials. The values used are $\mu_r = 1.02~\mathrm{eV}$, $\mu_\phi = 1.02~\mathrm{eV}$, $\mu_z = 1.02~\mathrm{eV}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figures/fig_atomic_conductivity_T.pdf}
+    \caption{Second-order atomic orbital current conductivity $\sigma^{(2)}_{L_\alpha}$ versus temperature at fixed chemical potentials. Panels (a), (b), (c) show the radial, azimuthal, and longitudinal components, respectively. The chemical potentials are $\mu_r = 1.02~\mathrm{eV}$, $\mu_\phi = 1.02~\mathrm{eV}$, $\mu_z = 1.02~\mathrm{eV}$. All components decrease monotonically with temperature. Computed with the full conventional current operator $J = \frac{1}{2}\{v_z, L_\alpha\}$, unified SK parameters with $z_0=0.015$ nm, and audited units.}
+    \label{fig:atomic_conductivity_T}
+\end{figure}
+
+Figure~\ref{fig:atomic_conductivity_T} shows the temperature dependence of the second-order atomic orbital current conductivity. All components decrease monotonically with temperature, reflecting the thermal averaging of the momentum-space curvature of the orbital-velocity product.
 
 In contrast, we evaluate the longitudinal nonequilibrium orbital current density $J_{L_\alpha}$ generated in this same linear regime:
 \begin{equation}
