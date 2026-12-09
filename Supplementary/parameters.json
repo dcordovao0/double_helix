@@ -1,0 +1,42 @@
+{
+  "geometry": {
+    "a": 1.0,
+    "dphi": 0.6283185307179586,
+    "h_z": 0.34,
+    "phi0": 2.6179938779914944,
+    "z0": 0.0
+  },
+  "overlap_integrals_eV": {
+    "V_pp_sigma": 0.1339,
+    "V_pp_pi": 0.0246,
+    "V_pp_sigma_perp": 0.02,
+    "V_pp_pi_perp": 0.01
+  },
+  "on_site_eV": {
+    "eps_1_r": -3.87,
+    "eps_1_phi": -3.91,
+    "eps_1_z": -4.02,
+    "eps_2_r": -4.18,
+    "eps_2_phi": -4.22,
+    "eps_2_z": -4.33
+  },
+  "intra_hopping_eV": {
+    "t_rr": 0.0119,
+    "t_phiphi": 0.0958,
+    "t_zz": 0.05,
+    "t_rphi": -0.0391,
+    "t_rz": -0.0143,
+    "t_phiz": 0.0439
+  },
+  "inter_hopping_eV": {
+    "t_out_rr": -0.018,
+    "t_out_phiphi": -0.008,
+    "t_out_zz": 0.01,
+    "t_out_rphi": -0.0075,
+    "t_out_phir": 0.0075,
+    "t_out_rz": 0.0,
+    "t_out_zr": 0.0,
+    "t_out_phiz": 0.0,
+    "t_out_zphi": 0.0
+  }
+}
