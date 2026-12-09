@@ -319,20 +319,11 @@ v_{\nu}(k)\,\langle \hat L_{\alpha}\rangle_{\nu}(k)
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\linewidth]{Figures/fig_er_temperature.pdf}
-    \caption{Linear atomic orbital Edelstein susceptibility $\chi_{L_\alpha}$ versus temperature at fixed chemical potentials. Panels (a), (b), (c) show the radial, azimuthal, and longitudinal components, respectively. The chemical potentials are $\mu_r = 1.02~\mathrm{eV}$, $\mu_\phi = 1.02~\mathrm{eV}$, $\mu_z = 1.02~\mathrm{eV}$ (see Fig.~\ref{fig:atomic_mu}). The response decreases monotonically with temperature due to Fermi-surface broadening. Computed with the full conventional current operator $J = \frac{1}{2}\{v_z, L_\alpha\}$, unified SK parameters with $z_0=0.015$ nm, and audited units.}
+    \caption{Linear atomic orbital Edelstein susceptibility $\chi_{L_\alpha}$ versus temperature at fixed chemical potentials. Panels (a), (b), (c) show the radial, azimuthal, and longitudinal components, respectively. The chemical potentials are $\mu_r = 1.02~\mathrm{eV}$, $\mu_\phi = 1.02~\mathrm{eV}$, $\mu_z = 1.02~\mathrm{eV}$. The response decreases monotonically with temperature due to Fermi-surface broadening. Computed with the full conventional current operator $J = \frac{1}{2}\{v_z, L_\alpha\}$, unified SK parameters with $z_0=0.015$ nm, and audited units.}
     \label{fig:edelstein_response}
 \end{figure}
 
 Figure~\ref{fig:edelstein_response} shows the temperature dependence of the three components of the linear atomic orbital Edelstein susceptibility. For all components, the absolute magnitude decreases monotonically with increasing temperature due to thermal broadening of the Fermi surface. The different decay scales reflect the distinct orbital sectors sampled at the corresponding chemical potentials. The values used are $\mu_r = 1.02~\mathrm{eV}$, $\mu_\phi = 1.02~\mathrm{eV}$, $\mu_z = 1.02~\mathrm{eV}$.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\linewidth]{Figures/fig_atomic_mu.pdf}
-    \caption{Chemical-potential dependence of the linear atomic orbital Edelstein susceptibility $\chi_{L_\alpha}$ at $T=5$ K (blue) and $T=300$ K (red). Panels (a), (b), (c) show the radial, azimuthal, and longitudinal components. The full conventional current operator $J = \frac{1}{2}\{v_z, L_\alpha\}$ including interband terms is used, with unified SK parameters ($z_0=0.015$ nm) and audited units. The shaded energy range $[-4.51, -3.69]$ eV covers the multiorbital spectrum. The azimuthal and longitudinal components peak near the avoided crossings of the middle bands.}
-    \label{fig:atomic_mu}
-\end{figure}
-
-Figure~\ref{fig:atomic_mu} displays the chemical-potential dependence of the linear atomic orbital Edelstein susceptibility. At $T=5$ K, the response exhibits sharp features at the band edges and avoided crossings, reflecting the momentum-space structure of the OAM textures and velocities. At $T=300$ K, thermal broadening smooths these features into broader peaks. The radial component remains the smallest across the spectrum, while the azimuthal and longitudinal components show comparable magnitudes with distinct chemical-potential dependences, peaking near the avoided crossings of the middle bands.
 
 In contrast, we evaluate the longitudinal nonequilibrium orbital current density $J_{L_\alpha}$ generated in this same linear regime:
 \begin{equation}
@@ -389,14 +380,6 @@ This form shows that the second-order orbital current depends directly on the mo
 \sum_\nu\int_{\mathrm{BZ}}\frac{dk}{2\pi}\,
 f_{0,\nu}(k)\frac{\partial^2 j_{\alpha,\nu}(k)}{\partial k^2}.
 \end{equation}
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\linewidth]{Figures/fig_cr_temperature.pdf}
-    \caption{Temperature dependence of the second-order orbital current conductivity $\sigma^{(2)}_{L_\alpha}$. Panels (a), (b), (c) show the radial, azimuthal, and longitudinal components at fixed chemical potentials. The chemical potentials are $\mu_r = 1.13~\mathrm{eV}$, $\mu_\phi = 1.14~\mathrm{eV}$ (solid) and $-0.95~\mathrm{eV}$ (dashed), $\mu_z = 1.16~\mathrm{eV}$. All components decrease monotonically with temperature. The full $\tau$-scaling is included with audited units.}
-    \label{fig:current_response}
-\end{figure}
-Figure~\ref{fig:current_response} shows the corresponding quadratic conductivities. Each conductivity is evaluated at a fixed chemical potential that maximizes its magnitude: $\mu_r=1.13~\mathrm{eV}$, $\mu_\phi=1.14~\mathrm{eV}$ (solid) and $-0.95~\mathrm{eV}$ (dashed), $\mu_z=1.16~\mathrm{eV}$. All components decrease monotonically in magnitude as the temperature increases, reflecting the progressive thermal averaging of the momentum-resolved orbital-current structure. The full $\tau$-scaling is included with audited units.
 
 \section{Itinerant Orbital Angular Momentum}
 \label{sec:itinerant_oam}
@@ -726,16 +709,7 @@ Since both $L_{z,\nu}^{\mathrm it}(k)$ and $f_{1,\nu}(k)$ are odd in momentum, t
     \label{fig:ioamt_T_response}
 \end{figure}
 
-Figure~\ref{fig:ioamt_T_response} depicts the thermal evolution of the longitudinal itinerant orbital Edelstein susceptibility $\chi_{L_z}^{\mathrm{it}}(T)$. The magnitude decreases monotonically with temperature, approaching zero as thermal broadening progressively averages the sharply momentum-dependent itinerant texture. The chemical potential is fixed at $\mu \approx 1.14~\mathrm{eV}$ (near the energy where the bands $\nu=4,5$ exhibit an avoided crossing). While the local atomic orbital response $\chi_{L_z}^{\mathrm{at}}$ is driven by intra-site $p_r$--$p_\phi$ coherences, the itinerant response $\chi_{L_z}^{\mathrm{it}}$ is governed by the avoided crossing of the energy bands near $1.14~\mathrm{eV}$.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.9\linewidth]{Figures/fig_itinerant_mu.pdf}
-    \caption{Chemical-potential dependence of the longitudinal itinerant orbital Edelstein response $\chi_{L_z}^{\mathrm{it}}$ at $T=5$ K (blue) and $T=300$ K (red). The itinerant texture $L_{z,\nu}^{\mathrm{it}}(k)$ is computed from the 6-band velocity operator with commutator terms (modern theory of orbital magnetization), using unified SK parameters with $z_0=0.015$ nm. The response peaks sharply near the avoided crossings of bands $\nu=4,5$ around $\mu \approx 1.14$ eV. The shaded energy range $[-4.51, -3.69]$ eV covers the multiorbital spectrum.}
-    \label{fig:itinerant_mu}
-\end{figure}
-
-Figure~\ref{fig:itinerant_mu} shows the chemical-potential dependence of the longitudinal itinerant Edelstein response. The response is sharply peaked near the avoided crossings of bands $\nu=4,5$ around $\mu \approx 1.14$ eV, where the interband velocity matrix elements are maximized. At $T=5$ K, the peak is narrow and large; at $T=300$ K, thermal broadening reduces the peak height and widens the response. The transverse itinerant components are symmetry-allowed but not computed here; their detailed evaluation requires the full vector-velocity commutator formalism and is left for future work.
+Figure~\ref{fig:ioamt_T_response} depicts the thermal evolution of the longitudinal itinerant orbital Edelstein susceptibility $\chi_{L_z}^{\mathrm{it}}(T)$. The magnitude decreases monotonically with temperature, approaching zero as thermal broadening progressively averages the sharply momentum-dependent itinerant texture. The chemical potential is fixed at $\mu \approx 1.14~\mathrm{eV}$ (near the energy where the bands $\nu=4,5$ exhibit an avoided crossing). While the local atomic orbital response $\chi_{L_z}^{\mathrm{at}}$ is driven by intra-site $p_r$--$p_\phi$ coherences, the itinerant response $\chi_{L_z}^{\mathrm{it}}$ is governed by the avoided crossing of the energy bands near $1.14~\mathrm{eV}$. The transverse itinerant components are symmetry-allowed but not computed here; their detailed evaluation requires the full vector-velocity commutator formalism and is left for future work.
 
 \subsection{Second-order itinerant orbital-current response}
 \label{sec:itinerant_second_order}
@@ -832,24 +806,17 @@ The longitudinal channel provides the common sector in which the two orbital con
 
 For the transverse components, the atomic texture must be rotated into a common laboratory frame before comparing with itinerant OAM. The strand-2 local components are rotated by the groove angle into the strand-1 (lab) frame. The total lab-frame transverse atomic texture is the sum of strand-1 and rotated strand-2 components. The itinerant OAM in the 60-orbital supercell is computed directly in the lab frame.
 
-Figure~\ref{fig:combined_response_current} compares the longitudinal atomic and itinerant responses at $T=300$ K. The linear susceptibilities follow different chemical-potential dependences: the atomic contribution tracks local inter-orbital coherence, whereas the itinerant response is enhanced near interband avoided crossings. For the representative parameters, the atomic contribution dominates the linear response throughout most of the plotted range. The quadratic response displays a markedly different hierarchy: $\sigma^{(2),\mathrm{it}}_{L_z}$ develops pronounced resonant enhancements and sign changes in selected chemical-potential windows, particularly around $\mu\simeq 1.0$--$1.15~\mathrm{eV}$, where its magnitude substantially exceeds the atomic contribution. Thus, the relative importance of atomic and itinerant OAM depends not only on chemical potential but also on the response order.
+
 %\begin{figure}[H]
 %    \centering
 %    \input{../Figures/fig_responses_it_at.tikz}
 %    \caption{Longitudinal linear Edelstein susceptibilities ($\chi_{L_z}$, left axis, in units of $e\tau$) and second-order orbital-current conductivities ($\sigma^{(2)}_{L_z}$, right axis, in units of $(e\tau/\hbar)^2$) as functions of chemical potential at $T=300~\mathrm{K}$. Solid dark- and light-green curves denote the atomic and itinerant linear responses, respectively; dashed dark-blue and cyan curves denote the corresponding second-order orbital-current conductivities. The two orders exhibit distinct chemical-potential dependences: the linear response is predominantly atomic, whereas the itinerant quadratic conductivity develops pronounced resonant structure and sign changes, with its strongest enhancement in the $\mu\simeq1.0$--$1.15~\mathrm{eV}$ window. Recalculated with unified SK parameters, full conventional current operator, 60-orbital supercell itinerant texture, and units audited.}
 %    \label{fig:combined_response_current}
-\begin{figure}[H]
-    \centering
-    \input{../Figures/fig_responses_it_at.tikz}
-    \caption{Atomic vs itinerant orbital response comparison for the longitudinal ($L_z$) component at $T=300$ K. Single panel with dual axes: left axis shows linear Edelstein susceptibilities $\chi_{L_z}$ (atomic: solid green, itinerant: solid blue); right axis shows second-order conductivities $\sigma^{(2)}_{L_z}$ (atomic: dashed dark green, itinerant: dashed cyan). The linear response is predominantly atomic; the quadratic response shows itinerant resonant enhancement in the $\mu \simeq 1.0$--$1.15~\mathrm{eV}$ window. Recalculated with unified SK parameters, full conventional current operator, 6-band itinerant velocity operator, and units audited.}
-    \label{fig:combined_response_current}
-\end{figure}
-
 \section{Discussion and Conclusions}
 
 We have developed a six-band tight-binding description of atomic and itinerant orbital angular momentum in an asymmetric double helix with characteristic B-form DNA geometry. Strand inequivalence and asymmetric inter-strand hopping prevent exact separation into bonding and antibonding sectors and, more importantly for the orbital response, generate relative phases among the local $p$-orbital amplitudes. These phases activate a radial atomic texture that is absent in the corresponding single-helix model, while the azimuthal and longitudinal atomic components remain finite.
 
-The driven atomic response follows a simple parity hierarchy. Time-reversal symmetry makes the OAM texture odd in momentum, so a longitudinal electric field produces a finite first-order orbital Edelstein polarization but no first-order field-induced OAM current. At second order the parity is reversed: the OAM accumulation vanishes whereas a quadratic orbital-current response is allowed. The itinerant sector exhibits the same hierarchy in the longitudinal channel. The parity argument for the linear OAM current applies to the intraband Boltzmann term; interband Kubo contributions are analyzed separately and do not necessarily vanish. Figure~\ref{fig:combined_response_current} compares the atomic and itinerant linear susceptibilities and quadratic current conductivities on common chemical-potential axes, showing that the relative importance of the two microscopic mechanisms depends on the response order and on the portion of the multiorbital spectrum being sampled.
+The driven atomic response follows a simple parity hierarchy. Time-reversal symmetry makes the OAM texture odd in momentum, so a longitudinal electric field produces a finite first-order orbital Edelstein polarization but no first-order field-induced OAM current. At second order the parity is reversed: the OAM accumulation vanishes whereas a quadratic orbital-current response is allowed. The itinerant sector exhibits the same hierarchy in the longitudinal channel. The parity argument for the linear OAM current applies to the intraband Boltzmann term; interband Kubo contributions are analyzed separately and do not necessarily vanish. 
 
 The double helix also changes the geometry of itinerant circulation. Longitudinal $L_z^{\mathrm{it}}$ is generated by the ordinary helical winding along each strand and is evaluated explicitly with the modern Bloch-wave-packet expression using a 60-orbital translational supercell, which provides the physical Cartesian velocity operators. The auxiliary transverse momentum construction (derivatives with respect to formal $k_x,k_y$) underestimates the physical itinerant OAM by omitting the commutator term from the intra-cell position operator. The second strand additionally creates elementary inter-strand plaquettes whose oriented vector area is purely radial in the co-rotating frame. This establishes a symmetry-allowed local radial itinerant channel distinct from the radial atomic texture: the former is an inter-site circulation effect, whereas the latter arises from on-site $p$-orbital coherence. Because the plaquette channel necessarily involves weaker inter-strand transfer, we expect it to be subleading to longitudinal itinerant winding except where interband resonances enhance it; its full quantitative evaluation is left for future work. The radial plaquette area is presented as geometry; electronic cycle current is not computed.
 

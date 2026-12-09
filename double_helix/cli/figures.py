@@ -59,7 +59,7 @@ def add_panel_label(ax, label, loc='upper left'):
 
 
 # ============================================================
-# FIGURE 1: Band structure (with legend, no title)
+# FIGURE 1: Band structure (with legend, no title) - VERTICAL
 # ============================================================
 def generate_figure1():
     print("Generating Figure 1: Band structure...")
@@ -72,7 +72,7 @@ def generate_figure1():
         evals, _ = diagonalize_and_sort(H)
         bands[i, :] = evals
     
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.5, 3.5))
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(4.5, 7.0))
     
     for nu in range(2):
         ax1.plot(k_array, bands[:, nu], color=band_colors[nu], linewidth=1.5, label=f'$\\nu={nu+1}$')
@@ -169,32 +169,7 @@ def generate_figure3():
     plt.close()
 
 
-# ============================================================
-# FIGURE 4: Second-order conductivity vs temperature (vertical 3-panel)
-# ============================================================
-def generate_figure4():
-    print("Generating Figure 4: Second-order conductivity vs T...")
-    df = pd.read_csv('/home/dcordova/double_helix/double_helix/data/quadratic_response.csv')
-    mu = df['Chemical_Potential_eV'].values
-    
-    fig, axes = plt.subplots(3, 1, figsize=(4.5, 8.5))
-    
-    for i, (ax, component) in enumerate(zip(axes, ['J_r', 'J_phi', 'J_z'])):
-        for T in [5.0, 300.0]:
-            col = f'{component}_{int(T)}K'
-            if col in df.columns:
-                ax.plot(mu, df[col], label=f'{int(T)} K', linewidth=1.5)
-        ax.set_xlabel('$\\mu$ (eV)')
-        ax.set_ylabel(f'$\\sigma^{{(2)}}_{{{component[2:]}}}$ (a.u.)')
-        ax.set_xlim(EMIN, EMAX)
-        ax.legend(fontsize=8)
-        ax.grid(True, alpha=0.3)
-        add_panel_label(ax, chr(97+i))
-    
-    plt.tight_layout()
-    plt.savefig('/home/dcordova/double_helix/Figures/fig_cr_temperature.pdf', dpi=300, bbox_inches='tight')
-    plt.savefig('/home/dcordova/double_helix/Figures/fig_cr_temperature.png', dpi=300, bbox_inches='tight')
-    plt.close()
+
 
 
 # ============================================================
@@ -248,65 +223,6 @@ def generate_figure6():
 
 
 # ============================================================
-# FIGURE 7: Itinerant orbital response vs μ (single panel, only Lz)
-# ============================================================
-def generate_figure7():
-    print("Generating Figure 7: Itinerant orbital response vs μ...")
-    df = pd.read_csv('/home/dcordova/double_helix/double_helix/data/itinerant_response_mu.csv')
-    mu = df['mu'].values
-    
-    fig, ax = plt.subplots(1, 1, figsize=(4.5, 3.5))
-    
-    ax.plot(mu, df['chi_z_5.0K'], 'b-', linewidth=1.5, label='5 K')
-    ax.plot(mu, df['chi_z_300.0K'], 'r-', linewidth=1.5, label='300 K')
-    ax.set_xlabel('$\\mu$ (eV)')
-    ax.set_ylabel('$\\chi_{z}^{\\mathrm{it}}$ (a.u.)')
-    ax.set_xlim(EMIN, EMAX)
-    ax.grid(True, alpha=0.3)
-    ax.legend(fontsize=8)
-    
-    plt.tight_layout()
-    plt.savefig('/home/dcordova/double_helix/Figures/fig_itinerant_mu.pdf', dpi=300, bbox_inches='tight')
-    plt.savefig('/home/dcordova/double_helix/Figures/fig_itinerant_mu.png', dpi=300, bbox_inches='tight')
-    plt.close()
-
-
-# ============================================================
-# FIGURE 8: Atomic orbital response vs μ (vertical 3-panel)
-# ============================================================
-def generate_figure8():
-    print("Generating Figure 8: Atomic orbital response vs μ...")
-    df = pd.read_csv('/home/dcordova/double_helix/double_helix/data/atomic_response_mu.csv')
-    mu = df['mu'].values
-    
-    fig, axes = plt.subplots(3, 1, figsize=(4.5, 8.5))
-    
-    for i, (ax, component) in enumerate(zip(axes, ['chi_r', 'chi_phi', 'chi_z'])):
-        ax.plot(mu, df[f'{component}_5.0K'], 'b-', linewidth=1.5, label='5 K')
-        ax.plot(mu, df[f'{component}_300.0K'], 'r-', linewidth=1.5, label='300 K')
-        ax.set_xlabel('$\\mu$ (eV)')
-        ax.set_ylabel(f'$\\chi_{{{component[4:]}}}$ (a.u.)')
-        ax.set_xlim(EMIN, EMAX)
-        ax.grid(True, alpha=0.3)
-        add_panel_label(ax, chr(97+i))
-    
-    plt.tight_layout()
-    plt.savefig('/home/dcordova/double_helix/Figures/fig_atomic_mu.pdf', dpi=300, bbox_inches='tight')
-    plt.savefig('/home/dcordova/double_helix/Figures/fig_atomic_mu.png', dpi=300, bbox_inches='tight')
-    plt.close()
-
-
-# ============================================================
-# FIGURE 9: Atomic vs Itinerant comparison - SINGLE TikZ-compatible figure
-# This is now generated as a standalone TikZ file
-# ============================================================
-def generate_figure9():
-    print("Generating Figure 9 data for TikZ figure...")
-    # Just ensure the data files exist for TikZ generation
-    pass
-
-
-# ============================================================
 # MAIN
 # ============================================================
 def main():
@@ -320,16 +236,13 @@ def main():
     generate_figure1()
     generate_figure2()
     generate_figure3()
-    generate_figure4()
     generate_figure5()
     generate_figure6()
-    generate_figure7()
-    generate_figure8()
     
     print("=" * 60)
     print("ALL MATPLOTLIB FIGURES GENERATED")
     print("=" * 60)
-    print("Figure 9 (combined response) will be generated as TikZ")
+    print("Figure 6 (combined response) will be generated as TikZ")
 
 
 if __name__ == '__main__':
