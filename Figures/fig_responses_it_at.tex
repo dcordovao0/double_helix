@@ -46,7 +46,9 @@
             ylabel={$\sigma^{(2)}_{L_z}$ [\textbf{Units of } $(e\tau/\hbar)^2$]},
             ylabel style={at={(axis description cs:1.12, 0.5)}},
             legend pos=south east,
-            legend style={font=\normalsize, fill=white, fill opacity=0.9, text opacity=1}
+            legend style={font=\normalsize, fill=white, fill opacity=0.9, text opacity=1},
+            ymode=log,
+            log basis y=10
         ]
             % Atomic Current (from second_order_orbital_current.csv)
             \addplot [color=blue!80!black, dashed, line width=1.5pt] table [x=Chemical_Potential_eV, y=J_Lz_300K, col sep=comma] {second_order_orbital_current.csv};
