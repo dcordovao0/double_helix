@@ -269,6 +269,27 @@ def generate_figure7():
 
 
 # ============================================================
+# FIGURE 8: Itinerant conductivity vs T (single panel, only Lz)
+# ============================================================
+def generate_figure8():
+    print("Generating Figure 8: Itinerant conductivity vs T...")
+    df = pd.read_csv('/home/dcordova/double_helix/double_helix/data/itinerant_conductivity_T.csv')
+    T = df['T'].values
+    
+    fig, ax = plt.subplots(1, 1, figsize=(4.5, 3.5))
+    
+    ax.plot(T, df['sigma_z'], 'k-', linewidth=1.5)
+    ax.set_xlabel('$T$ (K)')
+    ax.set_ylabel('$\\sigma^{(2),\\mathrm{it}}_z$ (a.u.)')
+    ax.grid(True, alpha=0.3)
+    
+    plt.tight_layout()
+    plt.savefig('/home/dcordova/double_helix/Figures/fig_itinerant_conductivity_T.pdf', dpi=300, bbox_inches='tight')
+    plt.savefig('/home/dcordova/double_helix/Figures/fig_itinerant_conductivity_T.png', dpi=300, bbox_inches='tight')
+    plt.close()
+
+
+# ============================================================
 # MAIN
 # ============================================================
 def main():
@@ -285,6 +306,7 @@ def main():
     generate_figure5()
     generate_figure6()
     generate_figure7()
+    generate_figure8()
     
     print("=" * 60)
     print("ALL MATPLOTLIB FIGURES GENERATED")
