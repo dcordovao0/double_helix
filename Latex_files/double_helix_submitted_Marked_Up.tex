@@ -70,11 +70,11 @@ conversion, providing a possible intermediate stage between structural
 chirality and the experimentally detected spin response \cite{varela2023spin,ozeri2023modification,mishra2020spin}.
 
 
-Two microscopic OAM mechanisms should be distinguished in a helical conductor. The \emph{itinerant} contribution is the self-rotation of a propagating Bloch wave packet through the real-space hopping network. \hl{This identification is validated via a full translational supercell calculation; see Sec.~\ref{sec:itinerant_oam}.} G\"obel, Schimpf, and Mertig showed that this mechanism alone produces an orbital moment and orbital Edelstein response in a helical model containing only $s$ orbitals \cite{GobelSchimpfMertig2025}; related first-principles work finds substantial orbital textures in DNA-like chiral structures \cite{Liu2021ChiralityTopological}. A complementary \emph{atomic} contribution appears when the local basis itself carries OAM. In a $p$-orbital helix, Slater--Koster hybridization among differently oriented local orbitals generates momentum-dependent inter-orbital coherences and hence an on-site OAM texture, as also emphasized in multiorbital helical-chain transport \cite{YatabeAkera2023} and in recent analyses of chirality-encoded molecular wave functions \cite{Georgiou2025Chirality}.
+Two microscopic OAM mechanisms should be distinguished in a helical conductor. The \emph{itinerant} contribution is the self-rotation of a propagating Bloch wave packet through the real-space hopping network. \hl{This identification is validated via a full translational supercell calculation; see Sec}.~\ref{sec:itinerant_oam}. G\"obel, Schimpf, and Mertig showed that this mechanism alone produces an orbital moment and orbital Edelstein response in a helical model containing only $s$ orbitals \cite{GobelSchimpfMertig2025}; related first-principles work finds substantial orbital textures in DNA-like chiral structures \cite{Liu2021ChiralityTopological}. A complementary \emph{atomic} contribution appears when the local basis itself carries OAM. In a $p$-orbital helix, Slater--Koster hybridization among differently oriented local orbitals generates momentum-dependent inter-orbital coherences and hence an on-site OAM texture, as also emphasized in multiorbital helical-chain transport \cite{YatabeAkera2023} and in recent analyses of chirality-encoded molecular wave functions \cite{Georgiou2025Chirality}.
 
 In our previous single-helix model \cite{CordovaBercheMedina2026}, a minimal local basis $(p_r,p_\phi,p_z)$ generated atomic OAM without atomic SOC. The azimuthal and longitudinal textures were finite, whereas the radial component vanished because of the phase structure of the single-strand Bloch Hamiltonian. Time-reversal symmetry forced the equilibrium OAM accumulation to vanish but allowed a conventional equilibrium OAM current; under a longitudinal field, the same odd-in-$k$ texture produced a linear orbital Edelstein polarization while the first-order field-induced OAM current vanished by parity.
 
-Here we extend that framework to an asymmetric B-DNA-inspired double helix. The second strand introduces inter-strand hybridization, strand inequivalence, major--minor groove asymmetry, axial stagger, and new closed inter-site circulation paths. We construct a six-band $p$-orbital tight-binding Hamiltonian \hl{with all parameters derived from a single consistent Slater-Koster construction} and show that inter-strand hybridization releases the single-helix phase constraint, producing a full three-component atomic OAM texture with a finite radial component. We then determine the equilibrium conventional OAM current and the driven response through second order in a longitudinal electric field: a linear atomic orbital Edelstein polarization is accompanied by a quadratic field-induced OAM current. \hl{The conventional current operator is evaluated exactly, including interband contributions beyond the convective approximation.} Separately, we evaluate the itinerant OAM with the Bloch-wave-packet formulation of orbital magnetization, calculate its longitudinal texture and linear and quadratic responses, \hl{using the 6-band velocity operator with commutator terms for the physical Cartesian velocity operators}. We identify a double-helix plaquette with a purely radial vector area as an additional transverse itinerant channel. The model therefore places atomic and itinerant OAM on the same microscopic footing while keeping their distinct physical origins explicit.
+Here we extend that framework to an asymmetric B-DNA-inspired double helix. The second strand introduces inter-strand hybridization, strand inequivalence, major--minor groove asymmetry, axial stagger, and new closed inter-site circulation paths. We construct a six-band $p$-orbital tight-binding Hamiltonian \hl{with all parameters derived from a single consistent Slater-Koster construction} and show that inter-strand hybridization releases the single-helix phase constraint, producing a full three-component atomic OAM texture with a finite radial component. We then determine the equilibrium conventional OAM current and the driven response through second order in a longitudinal electric field: a linear atomic orbital Edelstein polarization is accompanied by a quadratic field-induced OAM current. \hl{The conventional current operator is evaluated exactly, including interband contributions beyond the convective approximation.} Separately, we evaluate the itinerant OAM with the Bloch-wave-packet formulation of orbital magnetization, calculate its longitudinal texture and linear and quadratic responses, \hl{using the 60-orbital translational supercell for the physical Cartesian velocity operators}. We identify a double-helix plaquette with a purely radial vector area as an additional transverse itinerant channel. The model therefore places atomic and itinerant OAM on the same microscopic footing while keeping their distinct physical origins explicit.
 
 \section{Tight-Binding Hamiltonian Framework}
 \label{section_tight-binding}
@@ -85,7 +85,7 @@ We represent the electronic structure of the double helix by a minimal orthogona
 \begin{equation}
 t_{ij} = V_{pp\pi} (\hat{\mathbf{e}}_i \cdot \hat{\mathbf{e}}_j) + (V_{pp\sigma} - V_{pp\pi}) (\hat{\mathbf{e}}_i \cdot \hat{\mathbf{d}})(\hat{\mathbf{e}}_j \cdot \hat{\mathbf{d}}).
 \end{equation}
-This formulation yields the effective transfer matrices used below. The geometrical parameters are chosen from characteristic B-form DNA structural scales, while the on-site energies and hopping amplitudes constitute a representative tight-binding parameterization consistent with the energy scales used in model descriptions of DNA charge transport \cite{hawke2010electronic, varela2016effective}. \hl{Table~\ref{tab:bdna_parameters} in the appendix is derived self-consistently from the geometry and overlap integrals.}
+This formulation yields the effective transfer matrices used below. The geometrical parameters are chosen from characteristic B-form DNA structural scales, while the on-site energies and hopping amplitudes constitute a representative tight-binding parameterization consistent with the energy scales used in model descriptions of DNA charge transport \cite{hawke2010electronic, varela2016effective}. Table~\ref{tab:bdna_parameters} \hl{in the appendix is derived self-consistently from the geometry and overlap integrals.}
 
 \subsection{Double-Helix Geometry and Vertical Shear}
 
@@ -338,15 +338,6 @@ Two azimuthal curves are shown because sizeable responses occur in two
 separate energy regions, one near each of the two quoted chemical
 potentials.
 
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=0.9\linewidth]{Figures/fig_atomic_conductivity_T.pdf}
-    \caption{Second-order atomic orbital current conductivity $\sigma^{(2)}_{L_\alpha}$ versus temperature at fixed chemical potentials. Panels (a), (b), (c) show the radial, azimuthal, and longitudinal components, respectively. The chemical potentials are $\mu_r = 1.02~\mathrm{eV}$, $\mu_\phi = 1.02~\mathrm{eV}$, $\mu_z = 1.02~\mathrm{eV}$. All components decrease monotonically with temperature. Computed with the full conventional current operator $J = \frac{1}{2}\{v_z, L_\alpha\}$, unified SK parameters with $z_0=0.015$ nm, and audited units. The shaded energy range $[-4.51, -3.69]$ eV covers the multiorbital spectrum. The azimuthal and longitudinal components peak near the avoided crossings of the middle bands.}
-    \label{fig:atomic_conductivity_T}
-\end{figure}
-
-Figure~\ref{fig:atomic_conductivity_T} displays the temperature dependence of the second-order atomic orbital current conductivity. All components decrease monotonically with temperature, reflecting the thermal averaging of the momentum-space curvature of the orbital-velocity product.
-
 In contrast, we evaluate the longitudinal nonequilibrium orbital current density $J_{L_\alpha}$ generated in this same linear regime:
 \begin{equation}
     J_{L_\alpha}^{(1)} = \sum_{\nu=1}^6 \int_{-\pi/h_z}^{\pi/h_z} \frac{dk}{2\pi} \, v_\nu(k) \langle L_\alpha \rangle_\nu(k) f_{1,\nu}(k).
@@ -403,7 +394,14 @@ This form shows that the second-order orbital current depends directly on the mo
 f_{0,\nu}(k)\frac{\partial^2 j_{\alpha,\nu}(k)}{\partial k^2}.
 \end{equation}
 
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Figures/fig_atomic_conductivity_T.pdf}
+    \caption{Second-order atomic orbital current conductivity $\sigma^{(2)}_{L_\alpha}$ versus temperature at fixed chemical potentials. Panels (a), (b), (c) show the radial, azimuthal, and longitudinal components, respectively. The chemical potentials are $\mu_r = 1.02~\mathrm{eV}$, $\mu_\phi = 1.02~\mathrm{eV}$, $\mu_z = 1.02~\mathrm{eV}$. All components decrease monotonically with temperature. Computed with the full conventional current operator $J = \frac{1}{2}\{v_z, L_\alpha\}$, unified SK parameters with $z_0=0.015$ nm, and audited units.}
+    \label{fig:atomic_conductivity_T}
+\end{figure}
 
+Figure~\ref{fig:atomic_conductivity_T} shows the temperature dependence of the second-order atomic orbital current conductivity. All components decrease monotonically with temperature, reflecting the thermal averaging of the momentum-space curvature of the orbital-velocity product.
 
 \section{Itinerant Orbital Angular Momentum}
 \label{sec:itinerant_oam}
@@ -825,20 +823,20 @@ linear Edelstein polarization but no linear field-induced orbital
 current, followed at second order by a finite orbital-current response
 but no quadratic OAM accumulation.
 
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=0.9\linewidth]{Figures/fig_itinerant_conductivity_T.pdf}
-    \caption{Temperature dependence of the second-order itinerant orbital current conductivity $\sigma^{(2),\mathrm{it}}_{L_z}$ at the optimal chemical potential $\mu \approx -4.19~\mathrm{eV}$. The component decreases monotonically with temperature. Computed with the 6-band velocity operator with commutator terms, unified SK parameters with $z_0=0.015$ nm, and audited units.}
-    \label{fig:itinerant_conductivity_T}
-\end{figure}
-
-Figure~\ref{fig:itinerant_conductivity_T} shows the temperature dependence of the second-order itinerant orbital current conductivity. The magnitude decreases monotonically with temperature, reflecting the thermal averaging of the momentum-space curvature of the itinerant current kernel.
-
 \section{Atomic versus Itinerant Orbital Angular Momentum}
 \label{sec:atomic_vs_itinerant}
 The longitudinal channel provides the common sector in which the two orbital contributions can be compared without identifying them. The atomic quantity $L_z^{\rm at}(k)$ measures on-site circulation within the local $p$-orbital basis, whereas $L_z^{\rm it}(k)$ measures inter-site wave-packet circulation through Eq.~\eqref{eq:Lz_it_double_helix}. This distinction also clarifies the relation to $s$-orbital helical models: such models retain the itinerant channel but, by construction, cannot describe the atomic OAM generated by coherence among local $p$ orbitals. In the present multiorbital double helix, both mechanisms coexist in the same Hamiltonian. Their momentum dependence and Edelstein susceptibilities therefore quantify physically distinct contributions to the total orbital response.
 
 \hl{For the transverse components, the atomic texture must be rotated into a common laboratory frame before comparing with itinerant OAM. The strand-2 local components are rotated by the groove angle into the strand-1 (lab) frame. The total lab-frame transverse atomic texture is the sum of strand-1 and rotated strand-2 components. The itinerant OAM in the 60-orbital supercell is computed directly in the lab frame.}
+
+Figure~\ref{fig:combined_response_current} compares the longitudinal atomic and itinerant responses at $T=300$ K. The linear susceptibilities follow different chemical-potential dependences: the atomic contribution tracks local inter-orbital coherence, whereas the itinerant response is enhanced near interband avoided crossings. For the representative parameters, the atomic contribution dominates the linear response throughout most of the plotted range. The quadratic response displays a markedly different hierarchy: $\sigma^{(2),\mathrm{it}}_{L_z}$ develops pronounced resonant enhancements and sign changes in selected chemical-potential windows, particularly around $\mu\simeq 1.0$--$1.15~\mathrm{eV}$, where its magnitude substantially exceeds the atomic contribution. Thus, the relative importance of atomic and itinerant OAM depends not only on chemical potential but also on the response order.
+
+\begin{figure}[t]
+    \centering
+\includegraphics[width=\linewidth]{Figures/fig_responses_it_at.pdf}
+    \caption{Atomic vs itinerant orbital response comparison for the longitudinal ($L_z$) component at $T=300$ K. Single panel with dual axes: left axis shows linear Edelstein susceptibilities $\chi_{L_z}$ (atomic: solid green, itinerant: solid blue); right axis shows second-order conductivities $\sigma^{(2)}_{L_z}$ (atomic: dashed dark green, itinerant: dashed cyan). The linear response is predominantly atomic; the quadratic response shows itinerant resonant enhancement in the $\mu \simeq 1.0$--$1.15~\mathrm{eV}$ window. Recalculated with unified SK parameters, full conventional current operator, 6-band itinerant velocity operator, and units audited.}
+    \label{fig:combined_response_current}
+\end{figure}
 
 \section{Discussion and Conclusions}
 
@@ -846,18 +844,11 @@ We have developed a six-band tight-binding description of atomic and itinerant o
 
 The driven atomic response follows a simple parity hierarchy. Time-reversal symmetry makes the OAM texture odd in momentum, so a longitudinal electric field produces a finite first-order orbital Edelstein polarization but no first-order field-induced OAM current. At second order the parity is reversed: the OAM accumulation vanishes whereas a quadratic orbital-current response is allowed. The itinerant sector exhibits the same hierarchy in the longitudinal channel. \hl{The parity argument for the linear OAM current applies to the intraband Boltzmann term; interband Kubo contributions are analyzed separately and do not necessarily vanish.}
 
-The double helix also changes the geometry of itinerant circulation. Longitudinal $L_z^{\mathrm{it}}$ is generated by the ordinary helical winding along each strand and is evaluated explicitly with the modern Bloch-wave-packet expression using the 6-band velocity operator with commutator terms, which provides the physical Cartesian velocity operators. The auxiliary transverse momentum construction (derivatives with respect to formal $k_x,k_y$) underestimates the physical itinerant OAM by omitting the commutator term from the intra-cell position operator. The second strand additionally creates elementary inter-strand plaquettes whose oriented vector area is purely radial in the co-rotating frame. This establishes a symmetry-allowed local radial itinerant channel distinct from the radial atomic texture: the former is an inter-site circulation effect, whereas the latter arises from on-site $p$-orbital coherence. Because the plaquette channel necessarily involves weaker inter-strand transfer, we expect it to be subleading to longitudinal itinerant winding except where interband resonances enhance it; its full quantitative evaluation is left for future work. \hl{The radial plaquette area is presented as geometry; electronic cycle current is not computed.}
+The double helix also changes the geometry of itinerant circulation. Longitudinal $L_z^{\mathrm{it}}$ is generated by the ordinary helical winding along each strand and is evaluated explicitly with the modern Bloch-wave-packet expression using a 60-orbital translational supercell, which provides the physical Cartesian velocity operators. The auxiliary transverse momentum construction (derivatives with respect to formal $k_x,k_y$) underestimates the physical itinerant OAM by omitting the commutator term from the intra-cell position operator. The second strand additionally creates elementary inter-strand plaquettes whose oriented vector area is purely radial in the co-rotating frame. This establishes a symmetry-allowed local radial itinerant channel distinct from the radial atomic texture: the former is an inter-site circulation effect, whereas the latter arises from on-site $p$-orbital coherence. Because the plaquette channel necessarily involves weaker inter-strand transfer, we expect it to be subleading to longitudinal itinerant winding except where interband resonances enhance it; its full quantitative evaluation is left for future work. \hl{The radial plaquette area is presented as geometry; electronic cycle current is not computed.}
 
 \hl{For the transverse atomic texture, strand-2 local components are rotated by the groove angle into the strand-1 (lab) frame before summing with strand-1. The total lab-frame transverse texture does not represent a uniform bulk polarization but a co-rotating helical texture.}
 
-Figure~\ref{fig:combined_response_current} compares the longitudinal atomic and itinerant responses at $T=300$ K. The linear susceptibilities follow different chemical-potential dependences: the atomic contribution tracks local inter-orbital coherence, whereas the itinerant response is enhanced near interband avoided crossings. For the representative parameters, the atomic contribution dominates the linear response throughout most of the plotted range. The quadratic response displays a markedly different hierarchy: $\sigma^{(2),\mathrm{it}}_{L_z}$ develops pronounced resonant enhancements and sign changes in selected chemical-potential windows, particularly around $\mu\simeq 1.0$--$1.15~\mathrm{eV}$, where its magnitude substantially exceeds the atomic contribution. Thus, the relative importance of atomic and itinerant OAM depends not only on chemical potential but also on the response order.
-
-\begin{figure}[H]
-    \centering
-    \input{../Figures/fig_responses_it_at.tikz}
-    \caption{Atomic vs itinerant orbital response comparison for the longitudinal ($L_z$) component at $T=300$ K. Single panel with dual axes: left axis shows linear Edelstein susceptibilities $\chi_{L_z}$ (atomic: solid green, itinerant: solid blue); right axis shows second-order conductivities $\sigma^{(2)}_{L_z}$ (atomic: dashed dark green, itinerant: dashed cyan). The linear response is predominantly atomic; the quadratic response shows itinerant resonant enhancement in the $\mu \simeq 1.0$--$1.15~\mathrm{eV}$ window. Recalculated with unified SK parameters, full conventional current operator, 6-band itinerant velocity operator, and units audited.}
-    \label{fig:combined_response_current}
-\end{figure}
+The present model deliberately isolates orbital physics. It uses nearest-neighbor hopping, a phenomenological relaxation time, and no explicit spin--orbit coupling, contacts, or dephasing mechanism. These ingredients will be required to connect the calculated OAM directly to spin-selective two-terminal observables. Within those limitations, the main result is robust: a double helix is not merely two copies of a single helical channel. Inter-strand coupling creates new atomic phase structure and new itinerant circulation topology, providing independent microscopic routes to geometry-controlled orbital polarization and nonlinear orbital transport in chiral molecular conductors.
 
 \section*{Acknowledgments}
 
@@ -924,7 +915,7 @@ The unit bond vector $\hat{\mathbf{d}}_n = (\mathbf{R}_{\mu,n+1} - \mathbf{R}_{\
 \gamma &= \mathbf{\hat{z}} \cdot \hat{\mathbf{d}}_{n}.
 \end{align}
 By applying the Slater--Koster parameterization for $p$-orbital overlaps and defining the parameter $\Delta \equiv V_{pp\sigma} - V_{pp\pi}$, the microscopic intra-strand hopping elements are analytically evaluated as:
-\begin{align
+\begin{align}
 t_{rr} &= V_{pp\pi} \cos\Delta\varphi - \Delta \alpha^2, \\
 t_{r\phi} &= -V_{pp\pi} \sin\Delta\varphi + \Delta \alpha \beta, \\
 t_{rz} &= \Delta \alpha \gamma, \\
@@ -933,7 +924,7 @@ t_{\phi z} &= \Delta \beta \gamma, \\
 t_{zz} &= V_{pp\pi} + \Delta \gamma^2.
 \end{align}
 These matrix elements dictate the dispersion profiles and generate the momentum-dependent, imaginary odd-parity hybridization channels ($\gamma_{r\phi}(k)$, $\gamma_{rz}(k)$) and real even-parity coupling ($\gamma_{\phi z}(k)$) used to formulate the Bloch matrix blocks $H_\mu(k)$ in Eq.~\eqref{eq:H_k}. The complete form of the couplings $\gamma_{\alpha\beta}$ and the on-site terms $\epsilon_{\mu,\alpha}$ is given by
-\begin{align
+\begin{align}
 \epsilon_{\mu,r}(k)&=\epsilon_{\mu,r}^0+2t_{rr}\cos(kh_z),\\
 \epsilon_{\mu,\phi}(k)&=\epsilon_{\mu,\phi}^0+2t_{\phi\phi}\cos(kh_z),\\
 \epsilon_{\mu,z}(k)&=\epsilon_{\mu,z}^0+2t_{zz}\cos(kh_z),\\

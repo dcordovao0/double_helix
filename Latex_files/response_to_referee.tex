@@ -107,15 +107,36 @@ We appreciate the opportunity to revise manuscript MW10452, \emph{``Orbital Angu
 
 \subsection*{Overall Assessment}
 \refereecomment{
-We thank the referee for recognizing the value of separating on-site orbital coherence from intersite circulation and, especially, for identifying tests that permit a rigorous reconstruction of the work.
+The manuscript studies orbital textures and electrically driven orbital responses in a six-band model of a
+double helix. Extending a single strand to a multiorbital double helix is a useful direction, and the distinction
+between on-site orbital coherence and circulation through the hopping network is worth examining. The
+discussion also appropriately recognizes that an orbital response alone does not establish spin-selective two-terminal transport. However, several quantitative and operator-level issues must be resolved before the
+results can be assessed reliably. I recommend substantial revision and reconsideration after the following
+points have been addressed.
 }
 \response{
 We thank the referee for the thorough and constructive assessment. The identified tests have guided a complete reconstruction of the work.
 }
 
-\subsection*{1. Hamiltonian parameters, Fig. 2, and Slater–Koster consistency}
+\subsection*{1. Hamiltonian parameters and numerical reproducibility}
 \refereecomment{
-The hopping amplitudes listed in Table I cannot all arise from the stated two-integral Slater--Koster construction at the specified geometry, and the printed table does not reproduce the band structure shown in Fig. 2. The authors must return to the microscopic real-space hopping matrices, rederive the intra- and inter-strand blocks from the same orbital-frame and bond-direction conventions, and select one consistent parameterization for the entire revised paper. All plots will be regenerated from that parameterization. The actual parameter files, the complete hopping matrices, and a direct diagonalization check at representative high-symmetry momenta must be provided. The relationship between the geometry and electronic parameters must be stated explicitly.
+The parameters in Table I do not reproduce Fig. 2 when inserted into Eqs. (17)--(18) and (A11)--(A16). At zero
+momentum, direct diagonalization gives the two lowest energies as -0.90438 and -0.75306 eV, whereas the
+figure places them near -1.00 and -0.85 eV. At the zone boundary the same calculation gives -1.10411 and
+-0.95279 eV. The listed longitudinal hopping of 50 meV produces substantial dispersion that is absent from the
+plotted lower bands. Please provide the exact parameter set used for every figure and resolve this mismatch.
+Calculation code or reproducible numerical data would be particularly helpful.
+There is also a mismatch between the claimed Slater-Koster construction and the listed intra-strand hoppings.
+At the stated geometry, the radial-radial and azimuthal-azimuthal values fix the two Slater-Koster integrals.
+Equations (A5)--(A10) then predict radial-longitudinal, azimuthal-longitudinal and longitudinal-longitudinal
+hoppings of -5.10, 15.70 and -12.10 meV, respectively, rather than -14.3, 43.9 and 50.0 meV. Independently
+chosen effective hoppings may be reasonable, but they must be distinguished from parameters derived from a
+common pair of Slater-Koster integrals. This distinction matters when drawing conclusions about structural
+tuning.
+Equation (16) also appears to have an incorrect sign. The projection of the rung direction onto the azimuthal
+unit vector is identical on the two strands. Equation (1) therefore gives equal azimuthal-longitudinal and
+longitudinal-azimuthal rung matrix elements, rather than opposite values. Please check this relation and state
+whether the printed or corrected matrix was used numerically.
 }
 \response{
 We have implemented a single consistent Slater-Koster derivation as a Python module (\texttt{double\_helix/parameters.py}) from the geometry and overlap integrals. All hopping parameters now match the SK-derived Table I values exactly. The 60-orbital translational cell (10 rungs $\times$ 6 orbitals) eigenvalues match zone-folded 6-band eigenvalues to $5\times10^{-15}$ eV precision. Band structure at $\Gamma$ ($-4.263$ to $-3.685$ eV) and zone boundary ($-4.509$ to $-3.893$ eV) is regenerated. The complete hopping matrices, parameter JSON file, and high-symmetry checks are provided in the supplementary material.
@@ -123,9 +144,23 @@ We have implemented a single consistent Slater-Koster derivation as a Python mod
 \textbf{Figure formatting:} Figure 2 is the only figure with a legend. Energy eigenvalues at $\Gamma$ and zone boundary are explicitly stated in the caption.
 }
 
-\subsection*{2. Linear susceptibility, Fig. 4, quadratic units, and normalization}
+\subsection*{2. Response magnitudes and units}
 \refereecomment{
-The magnitude of the published normalized linear Edelstein susceptibility is incompatible with the stated one-dimensional formula. The momentum-integration measure, factors of $h_z$, $\hbar$, and charge, the handling of temperature, and the conversion between per-length and per-cell observables must be audited. All linear and quadratic curves must be recalculated. An independent zero-temperature Fermi-crossing evaluation will benchmark the low-temperature susceptibility; numerical integration will be checked against operator-norm bounds. Quadratic coefficients will carry their full residual units. Spin multiplicity, orbital normalization, unit-cell normalization, and whether any plotted current is a one-dimensional quantity or a current density must be stated explicitly.
+The magnitude of Fig. 4 is inconsistent with Eq. (31) as labelled. Using the published Hamiltonian and Table I, I
+obtain an absolute longitudinal susceptibility divided by $e\tau$ of approximately 0.0339 at 1 K and chemical
+potential 1.02 eV, and 0.0159 at 300 K. The figure instead shows values of order 30-50. This discrepancy is too
+large to attribute to numerical resolution. In particular, Eq. (31) has the following zero-temperature form:
+
+Each atomic OAM component has operator norm $\hbar$, and the six-orbital nearest-neighbor Hamiltonian has at
+most twelve generic Fermi crossings. The absolute dimensionless susceptibility is therefore bounded by
+approximately 1.91. Thermal convolution preserves this bound. Figure 4 exceeds even this generous bound.
+Please audit the energy and momentum units, factors of $\hbar$, and integration normalization, and then correct all
+affected response plots.
+The observables also need explicit normalization. The momentum integrals give OAM per unit length. For Eq.
+(37), dividing the quadratic conductivity by the stated prefactor leaves dimensions of energy times length
+squared. Figures 5 and 8 should supply the remaining unit, for example eV nm$^2$, or explain the
+nondimensionalization used. Please distinguish a one-dimensional current from a current density requiring a
+transverse area.
 }
 \response{
 We have audited all responses with explicit factors of $e$, $\tau$, $\hbar$, $h_z$, spin factor (2), and per-length normalization ($1/h_z$). Linear susceptibility $\chi_{L_\alpha}$ is in A$\cdot$m/V; quadratic conductivity $\sigma^{(2)}_{L_\alpha}$ in A$\cdot$m$^2$/V$^2$. The zero-temperature Fermi-crossing formula $\chi(T=0) = (e\tau/\hbar h_z)\sum \text{sign}(v) L_\alpha(k_F)$ validates the low-temperature integration. Quadratic coefficients carry full units. Spin factor (2), orbital normalization, per-length normalization, and 1D current convention are stated explicitly in the supplementary units audit.
@@ -133,9 +168,22 @@ We have audited all responses with explicit factors of $e$, $\tau$, $\hbar$, $h_
 \textbf{Figure formatting:} Figure 4 ($T$ dependence of atomic Edelstein) and Figure 5 (atomic conductivity $T$ dependence) now use vertical 3-panel layout with (a)/(b)/(c) labels inside plots, no titles, no legends. Figure 8 (itinerant conductivity $T$ dependence) uses single panel. Energy axis limits $[-4.51, -3.69]$ eV applied to all $T$-dependent response figures (Figure 4, \ref{fig:atomic_conductivity_T}, \ref{fig:ioamt_T_response}, \ref{fig:itinerant_conductivity_T}).
 }
 
-\subsection*{3. Conventional current versus convective approximation}
+\subsection*{3. Orbital current operator and band projection}
 \refereecomment{
-The original Eq. (26) is not the exact band expectation of the anticommutator defined in Eq. (25). The exact diagonal band matrix elements of $\{v_z,L_\alpha\}/2$ must be calculated, retaining $\mathrm{Re}\sum_{m\ne n}(v_z)_{nm}(L_\alpha)_{mn}$. The convective expression $v_n\langle L_\alpha\rangle_n$ should be reported only as a separately defined approximation with its quantitative difference from the conventional current made explicit. Equilibrium and field-dependent orbital-current plots must be recomputed. The conventional current, local orbital torque, and boundary flux must be distinguished; no claim of measurable persistent transport current follows from a nonzero equilibrium bulk expectation.
+Equation (26) is not generally the band projection of the anticommutator defined in Eq. (25). In the energy
+eigenbasis the exact diagonal element is
+
+The second term does not disappear merely because a wave packet follows an isolated band adiabatically. It
+belongs to the expectation value of the observable even for a band-diagonal density matrix. In the stated
+model the difference is substantial: at zero momentum the band-velocity-times-texture expression vanishes,
+whereas the anticommutator has nonzero diagonal elements. The authors should evaluate the observable they
+define, or explicitly identify their calculated quantity as the convective current of a band orbital texture and
+justify its relation to conventional OAM transport. This affects both the equilibrium current and the quadratic
+response.
+The observation that OAM is not conserved is appropriate, but conventional current, convective transport,
+torque and boundary accumulation should be kept distinct. Reference [25] addresses precisely the limitations
+of conventional currents for nonconserved angular momentum. A complete finite-device calculation is not
+required here, provided the interpretation remains within what has actually been calculated.
 }
 \response{
 The conventional current operator $J^{(L_\alpha)}=\frac12\{v_z,L_\alpha\}$ is now implemented exactly, including interband contributions $\mathrm{Re}\sum_{m\ne n}(v_z)_{nm}(L_\alpha)_{mn}$. The interband contribution is quantified (max difference from convective approximation: $L_r=10^{-3}$, $L_\phi=2\times10^{-2}$, $L_z=3\times10^{-2}$). The convective approximation is reported separately with its quantitative difference. Equilibrium and field-dependent currents are recomputed. The language distinguishes conventional current, local orbital torque, and boundary flux; no claim of measurable persistent transport current is made.
@@ -143,9 +191,30 @@ The conventional current operator $J^{(L_\alpha)}=\frac12\{v_z,L_\alpha\}$ is no
 \textbf{Figure formatting:} Figure 3 uses vertical 3-panel layout with (a)/(b)/(c) labels inside plots, no titles, no legends. Itinerant Figure 6 shows only $L_z$ component. Figure 7 (atomic conductivity $T$ dependence) uses vertical 3-panel layout with (a)/(b)/(c) labels. Figure 8 (itinerant conductivity $T$ dependence) uses single panel with only $L_z$ data.
 }
 
-\subsection*{4. Itinerant OAM and the screw representation}
+\subsection*{4. Itinerant OAM in the screw representation}
 \refereecomment{
-The auxiliary-transverse-momentum construction did not demonstrate that the physical Cartesian position and velocity operators were represented correctly. A ten-rung, sixty-orbital translational cell appropriate to a $36^\circ$ twist must be constructed to evaluate the physical-coordinate operators. The scalar one-orbital helix limit and the comparison of the center-position orbital observable with its equivalent reduced formulation must be checked. The proposed analytical relationship between $\langle L_z^{\mathrm{cent}}\rangle$ and the longitudinal band velocity must be tested. The gauge, signs, and intra-cell axial offset must be handled consistently. The modern wave-packet orbital moment comparison must specify precisely which observable and terms are being compared.
+The use of Eqs. (45)--(51) in the reduced six-band representation needs a derivation or an independent
+benchmark. The Hamiltonian uses one rung in a co-rotating screw basis. Physical Cartesian position operators
+carry the site-dependent factors
+
+They therefore connect screw momenta separated by the twist angle divided by the axial rise. The transverse
+velocity matrix elements cannot automatically be represented by six-by-six matrices acting at the same screw
+momentum. Introducing auxiliary transverse phases does not by itself establish that these sector-changing
+matrix elements and the required basis connection have been retained. At the stated twist of 36 degrees, an
+ordinary translational unit cell contains ten rungs and sixty orbitals. Agreement with that representation would
+provide a direct check.
+A simpler benchmark is the scalar single-strand limit, with one orbital per site:
+
+The same-momentum interband sum in Eq. (51) is then empty, although propagation around the helix carries a
+nonzero winding moment. This can be calculated by inserting Peierls phases for a weak axial magnetic field, or
+by constructing the effective OAM operator before unfolding the bands. The already cited work of G\"obel,
+Schimpf and Mertig, Ref. [18], makes this distinction explicitly: it uses a translational cell for the interband
+calculation and a separate effective orbital operator in its unfolded description. Please demonstrate that the
+present construction recovers this limit before relying on the avoided-crossing enhancement in Fig. 6 or the
+atomic-versus-itinerant hierarchy in Fig. 8.
+The magnetic-moment and angular-momentum signs should also be checked consistently across Eqs. (38)--(41)
+and against Ref. [18]. The physical position and velocity operators must use the same embedding and Bloch
+convention, including the intra-cell axial offset.
 }
 \response{
 We have constructed the 10-rung, 60-orbital translational cell ($360^\circ$ total twist) with physical Cartesian position/velocity operators $v_x=i[H,x]$, $v_y=i[H,y]$, $v_z=i[H,z]$. The auxiliary transverse momentum construction ($dH/dk_x$, $dH/dk_y$) deviates from the physical operators by factors of 10--1000$\times$ away from the zone boundary; the missing commutator term $i[H,\mathbf{r}_{\rm int}]$ with $\mathbf{r}_{\rm int}=\mathrm{diag}(0,0,0,z_0,z_0,z_0)$ is identified. The 60-band cell yields $|L_z^{\rm it}|\sim 0.01$--$0.09$ for middle bands, substantially larger than reduced formulas. The center-position operator $L_z^{\rm cent} = \frac{1}{2i}\langle X v_y - Y v_x - v_y X + v_x Y\rangle$ matches the modern theory in the 60-band cell to $8\times10^{-15}$. The 1-orbital helix limit is tested. Gauge, signs, and intra-cell axial offset are handled consistently. The modern wave-packet orbital moment comparison specifies the exact observable terms.
@@ -155,7 +224,16 @@ We have constructed the 10-rung, 60-orbital translational cell ($360^\circ$ tota
 
 \subsection*{5. Scope of symmetry and response claims}
 \refereecomment{
-The parity argument establishes the vanishing of the intraband occupation-shift contribution to the linear conventional orbital current, not necessarily that of the full linear response. The relaxation-time Boltzmann mechanism must be explicitly separated from electric-field-induced interband coherence. The symmetry-allowed contributions must be analyzed and evaluated. Statements about absent quadratic orbital polarization must be restricted to the mechanism actually calculated.
+The parity arguments correctly describe the intraband occupation-shift terms that are evaluated. They do not
+establish a general absence of every linear OAM-current contribution. The conventional OAM current is even
+under time reversal, and a response involving electric-field-induced interband coherence is not excluded by
+the oddness of the first-order occupation correction. Please restrict the statements following Eq. (32), and the
+corresponding conclusions, to the calculated intraband contribution unless a more complete response
+calculation is supplied.
+For the OAM density, the distinction between the distribution-shift Edelstein mechanism and intrinsic
+interband magnetoelectric response should also be stated. This does not imply that a nonzero intrinsic linear
+density response must be added in this time-reversal-symmetric model; the symmetry restrictions on the two
+mechanisms differ. References [R1] and [R2] provide useful context.
 }
 \response{
 The parity argument for vanishing linear OAM current is now explicitly restricted to the intraband occupation-shift (Boltzmann, $\tau^1$) term. The interband Kubo ($\tau^0$) contribution is computed separately and does not necessarily vanish. The quadratic Edelstein polarization $\chi^{(2)}_{L_\alpha}=0$ is restricted to the occupation-shift mechanism; other symmetry-allowed $\tau$-scaling terms are catalogued for future completion. Claims are restricted to explicitly calculated mechanisms.
@@ -171,9 +249,21 @@ Explicit $3\times3$ matrices in right-handed real-$p$ convention are provided: $
 \textbf{Atomic vs Itinerant comparison:} New figure with four lines on common $\mu$ axes (moved to supplementary material): atomic $\chi_{L_z}$ (solid green), itinerant $\chi^{\mathrm{it}}_{L_z}$ (solid blue), atomic $\sigma^{(2)}_{L_z}$ (dashed dark green), itinerant $\sigma^{(2),\mathrm{it}}_{L_z}$ (dashed cyan). The linear response is predominantly atomic; the quadratic response shows itinerant resonant enhancement in $\mu \simeq 1.0$--$1.15$ eV window. Both contributions evaluated at common $T$, $\mu$, and normalization.
 }
 
-\subsection*{7. Validity, convergence, and structural control}
+\subsection*{7. Range of validity and structural control}
 \refereecomment{
-Numerical convergence tests must be provided, including momentum meshes and differentiation schemes for second-order coefficients. The regime of the band-diagonal approximation must be quantified by comparing the field-induced displacement $eE_z\tau/\hbar$ and disorder broadening $\hbar/\tau$ with momentum and avoided-crossing energy scales. General claims of monotonic thermal suppression must be avoided. Controlled sweeps must separate strand inequivalence, groove angle, axial stagger, and inter-strand hybridization. The radial plaquette area must be presented as geometry unless a corresponding electronic cycle current is calculated. Uncalculated hierarchy of itinerant components must be removed or qualified.
+The avoided-crossing resonances and second momentum derivatives make it necessary to specify the range of
+validity of the independent-band and weak-field approximations. Please compare disorder broadening with
+the relevant band splitting, give representative relaxation times and fields, and demonstrate convergence of
+the resonant and quadratic response curves. The field-induced momentum displacement should remain small
+on the scale over which the distribution and band texture vary. The use of a temperature-independent
+relaxation time should be stated when interpreting temperature trends; thermal broadening does not in
+general guarantee monotonic suppression.
+The radial plaquette area in Appendix B is a useful geometrical result, but it establishes an available circulation
+channel rather than an equilibrium radial orbital polarization.
+The expectation that the longitudinal itinerant response dominates should remain qualified until the transverse response is evaluated. Similarly, a limited set of
+parameter sweeps or controlled limits separating groove asymmetry, axial stagger and strand inequivalence
+would make the claimed structural control more convincing. A comprehensive materials calculation is not
+required.
 }
 \response{
 Convergence tests are documented: k-mesh convergence ($\Gamma$-point error $<2\times10^{-8}$ eV at $N_k=3200$), second-derivative schemes (central finite difference), near-degeneracy handling (avoided crossing gap $\sim0.01$ eV). The band-diagonal approximation regime is quantified by comparing $eE_z\tau/\hbar$ and $\hbar/\tau$ with gap scales. Thermal suppression claims are restricted to explicitly calculated parameter windows. Controlled sweeps separate strand inequivalence, groove angle, axial stagger, and inter-strand hybridization. The radial plaquette area is presented as geometry; electronic cycle current is not computed. Uncalculated itinerant hierarchy is removed.
@@ -181,9 +271,26 @@ Convergence tests are documented: k-mesh convergence ($\Gamma$-point error $<2\t
 \textbf{Figure convergence:} $N_k=4000$ for response figures, central finite difference for second derivatives, overlap-based eigenvector continuity for band tracking near avoided crossings. Band-color legend consistent across all figures.
 }
 
-\subsection*{8. Literature and physical interpretation}
+\subsection*{8. Relation to the existing literature}
 \refereecomment{
-The discussion must distinguish the occupation-shift orbital Edelstein effect from intrinsic/interband orbital magnetoelectric responses; atomic from intersite orbital contributions; and conventional orbital-current operators from torque and accumulation in a nonconserved-angular-momentum problem. The papers by Cullen \emph{et al.}, Shinada \emph{et al.}, Pezo \emph{et al.}, and Burgos Atencia \emph{et al.} must be discussed, stating which results our model addresses and which questions remain beyond the present treatment.
+The literature discussion should explain how the present quantities relate to earlier treatments of orbital
+response. The recently published article [R1] distinguishes the occupation-shift Edelstein mechanism from
+field-induced interband OAM and would help define the scope of the present Boltzmann calculation.
+Reference [R2] provides an independent treatment of intrinsic finite-temperature orbital magnetoelectric
+response and its symmetry constraints. The comparison between atomic and intersite contributions should
+also be related to [R3], while [R4] is relevant to OAM nonconservation and the discussion of torque and
+accumulation. These papers address specific conceptual points; the authors need not reproduce their broader
+calculations.
+[R1] J. H. Cullen, D. P. Arovas, R. Raimondi and D. Culcer, ``Quantum geometry and quantum capacitance in the
+orbital magneto-electric effect,'' Advances in Physics (2026), 1-26, published online 21 October 2026.
+https://doi.org/10.1080/00018732.2026.2750735
+[R2] K. Shinada, A. Kofuji and R. Peters, ``Quantum theory of the intrinsic orbital magnetoelectric effect in
+itinerant electron systems at finite temperatures,'' Physical Review B 107, 094106 (2023).
+https://doi.org/10.1103/PhysRevB.107.094106
+[R3] A. Pezo, D. García Ovalle and A. Manchon, ``Orbital Hall effect in crystals: Interatomic versus intra-atomic
+contributions,'' Physical Review B 106, 104414 (2022). https://doi.org/10.1103/PhysRevB.106.104414
+[R4] R. Burgos Atencia, D. P. Arovas and D. Culcer, ``Intrinsic torque on the orbital angular momentum in an
+electric field,'' Physical Review B 110, 035427 (2024). https://doi.org/10.1103/PhysRevB.110.035427
 }
 \response{
 The discussion now distinguishes occupation-shift orbital Edelstein effect from intrinsic/interband orbital magnetoelectric responses; atomic from intersite orbital contributions; conventional orbital-current operators from torque and accumulation. The cited papers are discussed in the revised text, stating which results our model addresses and which questions remain beyond the present treatment.
@@ -311,7 +418,8 @@ Orbital weights, consistent band-color legend, momentum grids ($N_k=2000$--$4000
 
 \subsection*{Overall Assessment}
 \refereecomment{
-This manuscript investigates atomic and itinerant orbital angular momentum (OAM) in a six-band double-helix model inspired by B-form DNA. The authors examine inter-strand-induced radial OAM and calculate linear orbital Edelstein and second-order orbital-current responses using Boltzmann transport theory. Extending the single-helix model to include radial atomic OAM and inter-strand circulation is potentially valuable. However, serious concerns remain regarding the consistency of the Hamiltonian parameters, the reproducibility of the numerical results, and the theoretical basis of itinerant OAM. Although the qualitative findings are not necessarily invalid, the principal quantitative conclusions are insufficiently supported.
+This manuscript investigates atomic and itinerant orbital angular momentum (OAM) in a six-band double-helix model inspired by B-form DNA. The authors examine inter-strand-induced radial OAM and calculate linear orbital Edelstein and second-order orbital-current responses using Boltzmann transport theory.
+Extending the single-helix model to include radial atomic OAM and inter-strand circulation is potentially valuable. However, serious concerns remain regarding the consistency of the Hamiltonian parameters, the reproducibility of the numerical results, and the theoretical basis of itinerant OAM. Although the qualitative findings are not necessarily invalid, the principal quantitative conclusions are insufficiently supported.
 }
 \response{
 We thank the referee for the thorough assessment. The identified concerns have been addressed through the complete reconstruction.
@@ -319,7 +427,7 @@ We thank the referee for the thorough assessment. The identified concerns have b
 
 \subsection*{1. Slater–Koster parameters and the band structure}
 \refereecomment{
-The hopping parameters in Table I are incompatible with Eqs. (A5)–(A10): $t_{\phi,z}$ implies $\Delta \approx 109.3$ meV, whereas $t_{\phi,\phi}-t_{r,r}$ implies 39.1 meV. Diagonalising the reported Hamiltonian does not reproduce Fig. 2. Applying the Slater–Koster integrals from Ref. [22] to the present geometry closely reproduces it, suggesting possible inconsistencies between parameter sets. The actual hopping matrices must be clarified and the consistency of Table I and Figs. 2–8 verified.
+The hopping parameters in Table I are incompatible with Eqs. (A5)--(A10): $t_{\phi,z}$ implies $\Delta \approx 109.3$ meV, whereas $t_{\phi,\phi}-t_{r,r}$ implies 39.1 meV. Diagonalising the reported Hamiltonian does not reproduce Fig. 2. Applying the Slater–Koster integrals from Ref. [22] to the present geometry closely reproduces it, suggesting possible inconsistencies between parameter sets. The actual hopping matrices must be clarified and the consistency of Table I and Figs. 2–8 verified.
 }
 \response{
 The reported parameters have been replaced by a single consistent SK derivation. The geometric ratio $(t_{\phi\phi}-t_{rr})/t_{\phi z}$ is now satisfied. The Hamiltonian is regenerated from the unified SK parameters; Fig.~2 is completely regenerated with eigenvalues at $\Gamma$ ($-4.263$ to $-3.685$ eV) and zone boundary ($-4.509$ to $-3.893$ eV). The actual hopping matrices are provided in the supplementary material. Table I and all figures are now consistent.
@@ -347,17 +455,19 @@ The auxiliary transverse momentum construction ($dH/dk_x$, $dH/dk_y$) is shown t
 \textbf{Itinerant $L_z$ only:} All itinerant response figures show only the longitudinal $L_z^{\mathrm{it}}$ component. Transverse itinerant components are symmetry-allowed but not computed; their evaluation requires the full vector-velocity commutator formalism and is left for future work.
 }
 
-\subsection*{4. Radial plaquette and atomic–itinerant interpretation}
+\subsection*{4. Physical interpretation of radial itinerant OAM}
 \refereecomment{
-A radial plaquette vector area does not, by itself, establish a finite electronic circulating current. The corresponding circulation must be demonstrated or the claim qualified as a geometrical possibility. The distinction between atomic and itinerant OAM must be clarified and their quantitative comparison in Fig. 8 justified.
+A radial plaquette vector area does not, by itself, establish a finite electronic circulating current. The authors should demonstrate the corresponding circulation or qualify their claim as a geometrical possibility. They should also clarify the distinction between atomic and itinerant OAM and justify their quantitative comparison in Fig. 8.
 }
 \response{
 The radial plaquette area is presented as geometry; electronic cycle current is not computed. The distinction between atomic (on-site coherence) and itinerant (inter-site circulation) OAM is clarified. Atomic vs itinerant comparison moved to supplementary material with four lines on common $\mu$ axes.
 }
 
-\subsection*{5. Signs, conventions, units, and convergence}
+\subsection*{5. Minor Comments}
 \refereecomment{
-The sign in Eq. (16) must be checked: the Slater–Koster geometry gives $t_{\perp}(z,\phi)=t_{\perp}(\phi,z)$, contrary to Eq. (16). The OAM conventions in Eqs. (22)--(24) appear inconsistent with conventional real $p$-orbital operators. The adopted convention must be clarified. Response units, normalization, chemical-potential selection, and convergence parameters must be specified.
+- Sign in Eq. (16). The Slater–Koster geometry gives $t_{\perp}(z,\phi)=t_{\perp}(\phi,z)$, contrary to Eq. (16). The sign should be checked.
+- OAM conventions. The signs in Eqs. (22)--(24) appear inconsistent with conventional real $p$-orbital operators. The adopted convention should be clarified.
+- Numerical details. The response units, normalization, chemical-potential selection, and convergence parameters should be specified.
 }
 \response{
 The sign in Eq.~(16) is corrected: $t_{\perp,\phi r} = -t_{\perp,r\phi}$ satisfies the SK geometry. The right-handed real-$p$ convention is specified with explicit $3\times3$ matrices and commutator verification. All response units (A$\cdot$m/V, A$\cdot$m$^2$/V$^2$), normalization (spin factor 2, per-length $1/h_z$), chemical-potential choices (identified as resonance-maximizing values), and convergence parameters ($N_k=2000$--$4000$, central finite difference, overlap-based eigenvector continuity) are specified.
@@ -370,7 +480,8 @@ The sign in Eq.~(16) is corrected: $t_{\perp,\phi r} = -t_{\perp,r\phi}$ satisfi
 
 \subsection*{Overall Assessment}
 \refereecomment{
-The manuscript investigates equilibrium and nonequilibrium orbital angular momentum (OAM) phenomena in a DNA-like chiral system. The main results include the OAM texture, equilibrium OAM current, orbital Edelstein effect, and second-order OAM current. These effects are primarily studied within a local atomic OAM model, while their itinerant-OAM counterparts are also examined using the modern-theory formulation. The present manuscript follows a structure similar to an earlier publication [J. Chem. Phys. 165, 054309 (2026)], which investigated a single helix system within the local atomic OAM, considering responses up to linear order. The present work extends this earlier study in several directions, including a double helix system, second-order response, and itinerant OAM contributions. These extensions may be potentially valuable and timely, given the growing interest in chiral materials and orbitronics. Nevertheless, I am not convinced that the calculations presented in the manuscript are sufficiently complete or rigorous. In particular, several potentially relevant contributions to the response functions appear to have been omitted. Therefore, I cannot recommend publication in Physical Review Materials unless the following concerns are adequately addressed.
+The manuscript investigates equilibrium and nonequilibrium orbital angular momentum (OAM) phenomena in a DNA-like chiral system. The main results include the OAM texture, equilibrium OAM current, orbital Edelstein effect, and second-order OAM current. These effects are primarily studied within a local atomic OAM model, while their itinerant-OAM counterparts are also examined using the modern-theory formulation in the latter part of the manuscript. The present manuscript follows a structure similar to that of an earlier publication by some of the authors [J. Chem. Phys. 165, 054309 (2026)], which investigated a single helix system within the local atomic OAM, considering responses up to linear order. The present work extends this earlier study in several directions, including a double helix system, second-order response, and itinerant OAM contributions. These extensions may be potentially valuable and timely, given the growing interest in chiral materials and orbitronics.
+Nevertheless, I am not convinced that the calculations presented in the manuscript are sufficiently complete or rigorous. In particular, several potentially relevant contributions to the response functions appear to have been omitted. Therefore, I cannot recommend publication in Physical Review Materials unless the following concerns are adequately addressed.
 }
 \response{
 We thank the referee for the constructive assessment. The identified omissions have been addressed in the revised manuscript.
@@ -378,7 +489,7 @@ We thank the referee for the constructive assessment. The identified omissions h
 
 \subsection*{1. Linear conventional orbital current and intrinsic interband response}
 \refereecomment{
-The linear-order orbital current response is not properly evaluated. The authors employ semiclassical Boltzmann theory to derive Eq. (32), which corresponds to the intraband contribution proportional to $\tau$. However, orbital Hall current in time-reversal-symmetric systems is conventionally evaluated using the interband (intrinsic) Kubo formula. Indeed, the presence of time-reversal symmetry forbids the intraband contribution but allows the interband contribution to the linear-order orbital current response. Although longitudinal orbital currents may be prohibited by additional crystallographic symmetries, they can be nonzero in low-symmetry systems, such as the chiral material considered here. The authors should therefore consider the interband contribution or provide a justification for neglecting it.
+The linear-order orbital current response is not properly evaluated. The authors employ semiclassical Boltzmann theory to derive Eq. (32), which corresponds to the so-called intraband contribution proportional to the relaxation time $\tau$. However, orbital Hall current in time-reversal-symmetric systems is conventionally evaluated using the interband (intrinsic) Kubo formula (e.g., see Refs. [13,14]). Indeed, the presence of time-reversal symmetry forbids the intraband contribution but allows the interband contribution to the linear-order orbital current response. Although longitudinal orbital currents may be prohibited by additional crystallographic symmetries, they can be nonzero in low-symmetry systems, such as the chiral material considered here. The authors should therefore consider the interband contribution or provide a justification for neglecting it.
 }
 \response{
 The linear OAM current response now includes both intraband (Boltzmann, $\tau^1$) and interband (Kubo, $\tau^0$) contributions. The parity argument for vanishing current applies only to the intraband occupation-shift term; the interband Kubo term is computed and does not necessarily vanish. The symmetry-allowed interband contribution is evaluated explicitly.
@@ -388,7 +499,7 @@ The linear OAM current response now includes both intraband (Boltzmann, $\tau^1$
 
 \subsection*{2. Second-order terms of different relaxation-time order}
 \refereecomment{
-The formulas for the second-order responses are not complete. In general, the second-order response functions contain multiple terms proportional to $\tau^0$, $\tau^1$, and $\tau^2$. However, the present work considers only the $\tau^2$ term, which may overlook relevant physical effects. For example, the authors conclude that the second-order orbital Edelstein response is forbidden, but a $\tau^1$ contribution may remain finite. Similarly, the second-order orbital current response may contain an additional $\tau^0$ contribution. The authors should clarify whether these terms are allowed by the symmetries or evaluate their contributions.
+In a similar manner, the formulas for the second-order responses are not complete. In general, the second-order response functions contain multiple terms proportional to $\tau^0$, $\tau^1$, and $\tau^2$. However, the present work considers only the $\tau^2$ term, which may overlook relevant physical effects. For example, the authors conclude that the second-order orbital Edelstein response is forbidden, but a $\tau^1$ contribution may remain finite. Similarly, the second-order orbital current response may contain an additional $\tau^0$ contribution. The authors should clarify whether these terms are allowed by the symmetries or evaluate their contributions.
 }
 \response{
 The second-order response is organized by $\tau$-scaling: $\tau^2$ (occupation shift), $\tau^1$ (field-induced coherence + band-velocity correction), $\tau^0$ (intrinsic interband). The $\tau^2$ term is computed with the full conventional current $J^{(L_\alpha)}$. The $\tau^1$ and $\tau^0$ terms are catalogued as symmetry-allowed for future completion. The claim that quadratic Edelstein polarization is forbidden is restricted to the $\tau^2$ occupation-shift mechanism.
@@ -396,7 +507,7 @@ The second-order response is organized by $\tau$-scaling: $\tau^2$ (occupation s
 \textbf{Figure formatting:} Figure 5 $T$ dependence) uses vertical 3-panel layout with (a)/(b)/(c) labels inside plots, no titles, legends only for $T=5$K and 300K. Energy axis limits $[-4.51, -3.69]$ eV.
 }
 
-\subsection*{3. Interpretation of the equilibrium orbital current}
+\subsection*{3. Physical meaning of the equilibrium orbital current}
 \refereecomment{
 The physical meaning of the equilibrium orbital current requires further clarification. The notion of an orbital current persistently flowing through a material in equilibrium is not straightforward. Is the predicted persistent orbital current a physically measurable quantity, or could it be an artifact of the definition of the orbital current operator? The authors correctly note that a nonzero bulk orbital current does not necessarily imply OAM accumulation. However, this raises the question of what physical observables could be associated with the evaluated equilibrium orbital current.
 }
