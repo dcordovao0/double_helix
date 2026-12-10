@@ -1,0 +1,35 @@
+\documentclass[10pt, tikz, border=5pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\begin{tikzpicture}
+    \begin{axis}[
+        width=8.6cm, 
+        height=6.5cm, 
+        label style={font=\large\bfseries},
+        tick label style={
+            font=\large, 
+            /pgf/number format/fixed, 
+            /pgf/number format/precision=3,
+            /pgf/number format/1000 sep={.}
+        },
+        scaled y ticks=false,
+        xlabel={$\mu$ (eV)},
+        ylabel={$\chi_{L_z}^{\mathrm{it}}$ [A$\cdot$m/V]},
+        xmin=-4.6, xmax=3.6,
+        tick align=inside,
+        grid=major,
+        grid style={dashed, gray!50},
+        legend style={at={(0.02, 0.98)}, anchor=north west, font=\small, fill=white, fill opacity=0.9}
+    ]
+        \addplot [color=blue, solid, line width=1.2pt] table [x=mu, y=chi_z_5.0K, col sep=comma] {../double_helix/data/edelstein_response.csv};
+        \addlegendentry{$5$ K}
+        \addplot [color=red, solid, line width=1.2pt] table [x=mu, y=chi_z_100.0K, col sep=comma] {../double_helix/data/edelstein_response.csv};
+        \addlegendentry{$100$ K}
+        \addplot [color=green!60!black, solid, line width=1.2pt] table [x=mu, y=chi_z_300.0K, col sep=comma] {../double_helix/data/edelstein_response.csv};
+        \addlegendentry{$300$ K}
+    \end{axis}
+\end{tikzpicture}
+\end{document}

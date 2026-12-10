@@ -171,10 +171,13 @@ def generate_figure3():
     
     fig, axes = plt.subplots(3, 1, figsize=(4.5, 8.5))
     
-    for i, (ax, component) in enumerate(zip(axes, ['chi_r', 'chi_phi', 'chi_z'])):
+    for i, (ax, component, label) in enumerate(zip(axes, 
+        ['chi_r', 'chi_phi', 'chi_z'],
+        ['$\\chi_{L_r}$', '$\\chi_{L_\\phi}$', '$\\chi_{L_z}$'])):
+        
         ax.plot(T, df[component], 'k-', linewidth=1.5)
         ax.set_xlabel('$T$ (K)')
-        ax.set_ylabel(f'$\\chi_{{{component[4:]}}}$ (a.u.)')
+        ax.set_ylabel(f'{label} [A$\cdot$m/V]')
         ax.grid(True, alpha=0.3)
         add_panel_label(ax, chr(97+i))
     
@@ -233,7 +236,7 @@ def generate_figure6():
     
     ax.plot(T, df['chi_z'], 'k-', linewidth=1.5)
     ax.set_xlabel('$T$ (K)')
-    ax.set_ylabel('$\\chi_{z}^{\\mathrm{it}}$ (a.u.)')
+    ax.set_ylabel('$\\chi^{\\mathrm{it}}_{L_z}$ [A$\cdot$m/V]')
     ax.grid(True, alpha=0.3)
     
     plt.tight_layout()
@@ -254,11 +257,11 @@ def generate_figure7():
     
     for i, (ax, component, label) in enumerate(zip(axes, 
         ['sigma_r', 'sigma_phi', 'sigma_z'],
-        ['$\\sigma^{(2)}_r$', '$\\sigma^{(2)}_{\\phi}$', '$\\sigma^{(2)}_z$'])):
+        ['$\\sigma^{(2)}_{L_r}$', '$\\sigma^{(2)}_{L_\\phi}$', '$\\sigma^{(2)}_{L_z}$'])):
         
         ax.plot(T, df[component], 'k-', linewidth=1.5)
         ax.set_xlabel('$T$ (K)')
-        ax.set_ylabel(f'{label} (a.u.)')
+        ax.set_ylabel(f'{label} [A$\cdot$m$^2$/V$^2$]')
         ax.grid(True, alpha=0.3)
         add_panel_label(ax, chr(97+i))
     
@@ -280,7 +283,7 @@ def generate_figure8():
     
     ax.plot(T, df['sigma_z'], 'k-', linewidth=1.5)
     ax.set_xlabel('$T$ (K)')
-    ax.set_ylabel('$\\sigma^{(2),\\mathrm{it}}_z$ (a.u.)')
+    ax.set_ylabel('$\\sigma^{(2),\\mathrm{it}}_{L_z}$ [A$\cdot$m$^2$/V$^2$]')
     ax.grid(True, alpha=0.3)
     
     plt.tight_layout()

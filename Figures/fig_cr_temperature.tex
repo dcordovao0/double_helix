@@ -1,0 +1,50 @@
+\documentclass[10pt, tikz, border=5pt]{standalone}
+\usepackage{amsmath}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+
+\begin{document}
+\begin{tikzpicture}
+    \begin{groupplot}[
+        group style={
+            group size=1 by 3,
+            vertical sep=0.3cm, 
+            x descriptions at=edge bottom, 
+        },
+        width=8.6cm, 
+        height=6.5cm, 
+        label style={font=\large\bfseries},
+        tick label style={
+            font=\large, 
+            /pgf/number format/fixed, 
+            /pgf/number format/precision=3,
+            /pgf/number format/1000 sep={.}
+        },
+        scaled y ticks=false,
+        ylabel style={at={(axis description cs:-0.22, 0.5)}, anchor=south},
+        xmin=-4.6, xmax=3.6,
+        tick align=inside,
+        grid=major,
+        grid style={dashed, gray!50}
+    ]   
+        
+        % Panel (a): Radial Second-Order Conductivity
+        \nextgroupplot[ylabel={$\sigma^{(2)}_{L_r}$ [A$\cdot$m$^2$/V$^2$]}]
+        \addplot [color=blue, solid, line width=1.2pt] table [x=Chemical_Potential_eV, y=J_r_5.0K, col sep=comma] {../double_helix/data/quadratic_response.csv};
+        \addplot [color=red, solid, line width=1.2pt] table [x=Chemical_Potential_eV, y=J_r_300.0K, col sep=comma] {../double_helix/data/quadratic_response.csv};
+        \legend{$5$ K, $300$ K}
+        
+        % Panel (b): Azimuthal Second-Order Conductivity
+        \nextgroupplot[ylabel={$\sigma^{(2)}_{L_\phi}$ [A$\cdot$m$^2$/V$^2$]}]
+        \addplot [color=blue, solid, line width=1.2pt] table [x=Chemical_Potential_eV, y=J_phi_5.0K, col sep=comma] {../double_helix/data/quadratic_response.csv};
+        \addplot [color=red, solid, line width=1.2pt] table [x=Chemical_Potential_eV, y=J_phi_300.0K, col sep=comma] {../double_helix/data/quadratic_response.csv};
+        
+        % Panel (c): Longitudinal Second-Order Conductivity
+        \nextgroupplot[xlabel={$\mu$ (eV)}, ylabel={$\sigma^{(2)}_{L_z}$ [A$\cdot$m$^2$/V$^2$]}]
+        \addplot [color=blue, solid, line width=1.2pt] table [x=Chemical_Potential_eV, y=J_z_5.0K, col sep=comma] {../double_helix/data/quadratic_response.csv};
+        \addplot [color=red, solid, line width=1.2pt] table [x=Chemical_Potential_eV, y=J_z_300.0K, col sep=comma] {../double_helix/data/quadratic_response.csv};
+  
+    \end{groupplot}
+\end{tikzpicture}
+\end{document}
