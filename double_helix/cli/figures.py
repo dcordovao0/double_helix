@@ -76,7 +76,7 @@ def generate_figure1():
     
     for nu in range(2):
         ax1.plot(k_array, bands[:, nu], color=band_colors[nu], linewidth=1.5, label=f'$\\nu={nu+1}$')
-    ax1.set_xlabel('$k$ (1/nm)')
+    ax1.set_xlabel('$k$ ($\\pi/2h_z$)')
     ax1.set_ylabel('Energy (eV)')
     ax1.legend(fontsize=9, loc='upper right')
     ax1.grid(True, alpha=0.3)
@@ -87,7 +87,7 @@ def generate_figure1():
     
     for nu in range(2, 6):
         ax2.plot(k_array, bands[:, nu], color=band_colors[nu], linewidth=1.5, label=f'$\\nu={nu+1}$')
-    ax2.set_xlabel('$k$ (1/nm)')
+    ax2.set_xlabel('$k$ ($\\pi/2h_z$)')
     ax2.set_ylabel('Energy (eV)')
     ax2.legend(fontsize=9, loc='upper right')
     ax2.grid(True, alpha=0.3)
@@ -127,7 +127,7 @@ def generate_figure2():
         axes[2].plot(k_array, tex_z[:, nu], color=band_colors[nu], linewidth=1.2)
     
     for ax in axes:
-        ax.set_xlabel('$k$ (1/nm)')
+        ax.set_xlabel('$k$ ($\\pi/2h_z$)')
         ax.axhline(y=0, color='k', linestyle='-', alpha=0.3)
         ax.axvline(x=0, color='k', linestyle=':', alpha=0.3)
         ax.axvline(x=np.pi/h_z, color='k', linestyle=':', alpha=0.3)
@@ -187,7 +187,7 @@ def generate_figure5():
         if col in df.columns:
             ax.plot(k, df[col], color=band_colors[nu], linewidth=1.5)
     
-    ax.set_xlabel('$k$ (1/nm)')
+    ax.set_xlabel('$k$ ($\\pi/2h_z$)')
     ax.set_ylabel('$L_z^{\\mathrm{it}}$ ($\\hbar$)')
     ax.grid(True, alpha=0.3)
     ax.axhline(y=0, color='k', linestyle='-', alpha=0.3)
