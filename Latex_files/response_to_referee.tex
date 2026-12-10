@@ -120,7 +120,7 @@ The hopping amplitudes listed in Table I cannot all arise from the stated two-in
 \response{
 We have implemented a single consistent Slater-Koster derivation as a Python module (\texttt{double\_helix/parameters.py}) from the geometry and overlap integrals. All hopping parameters now match the SK-derived Table I values exactly. The 60-orbital translational cell (10 rungs $\times$ 6 orbitals) eigenvalues match zone-folded 6-band eigenvalues to $5\times10^{-15}$ eV precision. Band structure at $\Gamma$ ($-4.263$ to $-3.685$ eV) and zone boundary ($-4.509$ to $-3.893$ eV) is regenerated. The complete hopping matrices, parameter JSON file, and high-symmetry checks are provided in the supplementary material.
 
-\textbf{Figure formatting:} Fig.~1 (band structure) is the only figure with a legend. Energy eigenvalues at $\Gamma$ and zone boundary are explicitly stated in the caption.
+\textbf{Figure formatting:} Figure 2 is the only figure with a legend. Energy eigenvalues at $\Gamma$ and zone boundary are explicitly stated in the caption.
 }
 
 \subsection*{2. Linear susceptibility, Fig. 4, quadratic units, and normalization}
@@ -130,7 +130,7 @@ The magnitude of the published normalized linear Edelstein susceptibility is inc
 \response{
 We have audited all responses with explicit factors of $e$, $\tau$, $\hbar$, $h_z$, spin factor (2), and per-length normalization ($1/h_z$). Linear susceptibility $\chi_{L_\alpha}$ is in A$\cdot$m/V; quadratic conductivity $\sigma^{(2)}_{L_\alpha}$ in A$\cdot$m$^2$/V$^2$. The zero-temperature Fermi-crossing formula $\chi(T=0) = (e\tau/\hbar h_z)\sum \text{sign}(v) L_\alpha(k_F)$ validates the low-temperature integration. Quadratic coefficients carry full units. Spin factor (2), orbital normalization, per-length normalization, and 1D current convention are stated explicitly in the supplementary units audit.
 
-\textbf{Figure formatting:} Fig.~3 (atomic Edelstein $T$ dependence) and Fig.~4 (atomic conductivity $T$ dependence) now use vertical 3-panel layout with (a)/(b)/(c) labels inside plots, no titles, no legends. Energy axis limits $[-4.51, -3.69]$ eV applied to all $T$-dependent response figures (Figs.~\ref{fig:edelstein_response}, \ref{fig:atomic_conductivity_T}, \ref{fig:ioamt_T_response}).
+\textbf{Figure formatting:} Figure 4 $T$ dependence) and Figure 5 $T$ dependence) now use vertical 3-panel layout with (a)/(b)/(c) labels inside plots, no titles, no legends. Energy axis limits $[-4.51, -3.69]$ eV applied to all $T$-dependent response figures (Figure 4, \ref{fig:atomic_conductivity_T}, \ref{fig:ioamt_T_response}).
 }
 
 \subsection*{3. Conventional current versus convective approximation}
@@ -140,7 +140,7 @@ The original Eq. (26) is not the exact band expectation of the anticommutator de
 \response{
 The conventional current operator $J^{(L_\alpha)}=\frac12\{v_z,L_\alpha\}$ is now implemented exactly, including interband contributions $\mathrm{Re}\sum_{m\ne n}(v_z)_{nm}(L_\alpha)_{mn}$. The interband contribution is quantified (max difference from convective approximation: $L_r=10^{-3}$, $L_\phi=2\times10^{-2}$, $L_z=3\times10^{-2}$). The convective approximation is reported separately with its quantitative difference. Equilibrium and field-dependent currents are recomputed. The language distinguishes conventional current, local orbital torque, and boundary flux; no claim of measurable persistent transport current is made.
 
-\textbf{Figure formatting:} Fig.~2 (atomic textures) uses vertical 3-panel layout with (a)/(b)/(c) labels inside plots, no titles, no legends. Itinerant Fig.~5 shows only $L_z$ component. Fig.~6 (itinerant $T$ dependence) uses single panel with only $L_z$ data.
+\textbf{Figure formatting:} Figure 3 uses vertical 3-panel layout with (a)/(b)/(c) labels inside plots, no titles, no legends. Itinerant Figure 6 shows only $L_z$ component. Figure 7 $T$ dependence) uses single panel with only $L_z$ data.
 }
 
 \subsection*{4. Itinerant OAM and the screw representation}
@@ -209,7 +209,7 @@ The published hopping table is incompatible with the Slater--Koster identities, 
 \response{
 The 60-orbital translational cell eigenvalues match zone-folded 6-band eigenvalues to $5\times10^{-15}$ eV, confirming the SK identities. The geometric ratio $(t_{\phi\phi}-t_{rr})/t_{\phi z}$ is now satisfied. Band energies at $kh_z=0$ and $\pi$ match the regenerated Fig.~2. The Hamiltonian is regenerated from a single consistent SK implementation with independent validation. The supplementary material provides the parameter set, complete hopping matrices, and reproduction checks for every figure.
 
-\textbf{Figure formatting:} Fig.~1 is the only figure with a legend. Energy eigenvalues at $\Gamma$ and zone boundary explicitly stated in caption.
+\textbf{Figure formatting:} Figure 2 is the only figure with a legend. Energy eigenvalues at $\Gamma$ and zone boundary explicitly stated in caption.
 }
 
 \subsection*{B. Inter-strand coupling, orbital-operator signs, and magnetic moments}
@@ -227,7 +227,7 @@ The Fermi-crossing test must be used to resolve the large normalization discrepa
 \response{
 The Fermi-crossing formula $\chi(T=0) = (e\tau/\hbar h_z)\sum \text{sign}(v) L_\alpha(k_F)$ validates the numerical integration. Both BZ integration and T=0 formula are used as independent checks. Per-length ($1/h_z$), per-cell, and spin factor (2) are specified explicitly. The full anticommutator $J^{(L_\alpha)}=\frac12\{v_z,L_\alpha\}$ is implemented, quantifying the interband contribution (max difference: $L_r=10^{-3}$, $L_\phi=2\times10^{-2}$, $L_z=3\times10^{-2}$). Equilibrium and nonlinear figures are regenerated.
 
-\textbf{Figure formatting:} Fig.~3 (atomic $T$ dependence) and Fig.~4 (quadratic $T$ dependence) use vertical 3-panel layout with (a)/(b)/(c) labels inside plots, no titles, no legends. Energy axis limits $[-4.51, -3.69]$ eV for all $\mu$-dependent response figures.
+\textbf{Figure formatting:} Figure 4 $T$ dependence) and Figure 5 $T$ dependence) use vertical 3-panel layout with (a)/(b)/(c) labels inside plots, no titles, no legends. Energy axis limits $[-4.51, -3.69]$ eV for all $\mu$-dependent response figures.
 }
 
 \subsection*{D. Screw-sector selection rules, sixty-orbital test, and one-orbital limit}
@@ -303,7 +303,7 @@ Orbital weights and a consistent band-color legend must be reported, captions fi
 \response{
 Orbital weights, consistent band-color legend, momentum grids ($N_k=2000$--$4000$), eigenvector conventions (phase: first component real and positive), numerical differentiation (central finite difference), near-degeneracy treatment (overlap-based continuity), and convergence tests are documented. The adjugate formula is stated as valid only for simple eigenvalues with nonzero chosen column. Bands are described as numerical diagonalizations.
 
-\textbf{Figure formatting:} All figures except Fig.~2 (band structure) have no legends. Atomic response figures use vertical 3-panel layout with (a)/(b)/(c) labels inside plots, no titles. Itinerant response shows only $L_z$. Energy axis limits $[-4.51, -3.69]$ eV for all response figures. Band-color legend consistent across all figures ($\nu=5$ now consistently purple).
+\textbf{Figure formatting:} All figures except Figure 2 have no legends. Atomic response figures use vertical 3-panel layout with (a)/(b)/(c) labels inside plots, no titles. Itinerant response shows only $L_z$. Energy axis limits $[-4.51, -3.69]$ eV for all response figures. Band-color legend consistent across all figures ($\nu=5$ now consistently purple).
 }
 
 \clearpage
@@ -324,7 +324,7 @@ The hopping parameters in Table I are incompatible with Eqs. (A5)–(A10): $t_{\
 \response{
 The reported parameters have been replaced by a single consistent SK derivation. The geometric ratio $(t_{\phi\phi}-t_{rr})/t_{\phi z}$ is now satisfied. The Hamiltonian is regenerated from the unified SK parameters; Fig.~2 is completely regenerated with eigenvalues at $\Gamma$ ($-4.263$ to $-3.685$ eV) and zone boundary ($-4.509$ to $-3.893$ eV). The actual hopping matrices are provided in the supplementary material. Table I and all figures are now consistent.
 
-\textbf{Figure formatting:} Fig.~1 is the only figure with a legend. Energy eigenvalues at $\Gamma$ and zone boundary explicitly stated in caption.
+\textbf{Figure formatting:} Figure 2 is the only figure with a legend. Energy eigenvalues at $\Gamma$ and zone boundary explicitly stated in caption.
 }
 
 \subsection*{2. Atomic OAM amplitudes and the current operator}
@@ -334,7 +334,7 @@ Independent calculations reproduce $L_r$ and $L_z$ in Fig. 3 approximately, but 
 \response{
 The factor-of-two discrepancy in $L_\phi$ is resolved by the explicit $3\times3$ matrices and correct strand-rotation to lab frame. The factor-of-two arose from missing the strand-2 rotation in the original code. The conventional current $J^{(L_\alpha)}=\frac12\{v_z,L_\alpha\}$ is now implemented with interband terms; the convective approximation is quantified. Figs.~5 and 8 are regenerated with the full current operator.
 
-\textbf{Figure formatting:} Fig.~2 (atomic textures) uses vertical 3-panel layout with (a)/(b)/(c) labels inside plots, no titles, no legends. Atomic vs itinerant comparison moved to supplementary material.
+\textbf{Figure formatting:} Figure 3 uses vertical 3-panel layout with (a)/(b)/(c) labels inside plots, no titles, no legends. Atomic vs itinerant comparison moved to supplementary material.
 }
 
 \subsection*{3. Itinerant OAM and the transverse generators}
@@ -393,7 +393,7 @@ The formulas for the second-order responses are not complete. In general, the se
 \response{
 The second-order response is organized by $\tau$-scaling: $\tau^2$ (occupation shift), $\tau^1$ (field-induced coherence + band-velocity correction), $\tau^0$ (intrinsic interband). The $\tau^2$ term is computed with the full conventional current $J^{(L_\alpha)}$. The $\tau^1$ and $\tau^0$ terms are catalogued as symmetry-allowed for future completion. The claim that quadratic Edelstein polarization is forbidden is restricted to the $\tau^2$ occupation-shift mechanism.
 
-\textbf{Figure formatting:} Fig.~4 (quadratic $T$ dependence) uses vertical 3-panel layout with (a)/(b)/(c) labels inside plots, no titles, legends only for $T=5$K and 300K. Energy axis limits $[-4.51, -3.69]$ eV.
+\textbf{Figure formatting:} Figure 5 $T$ dependence) uses vertical 3-panel layout with (a)/(b)/(c) labels inside plots, no titles, legends only for $T=5$K and 300K. Energy axis limits $[-4.51, -3.69]$ eV.
 }
 
 \subsection*{3. Interpretation of the equilibrium orbital current}
