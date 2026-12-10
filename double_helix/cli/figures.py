@@ -76,24 +76,34 @@ def generate_figure1():
     
     for nu in range(2):
         ax1.plot(k_array, bands[:, nu], color=band_colors[nu], linewidth=1.5, label=f'$\\nu={nu+1}$')
-    ax1.set_xlabel('$k$ ($\\pi/2h_z$)')
+    ax1.set_xlabel('$k$ (1/nm)')
     ax1.set_ylabel('Energy (eV)')
     ax1.legend(fontsize=9, loc='upper right')
     ax1.grid(True, alpha=0.3)
     ax1.axvline(x=0, color='k', linestyle=':', alpha=0.3)
     ax1.axvline(x=np.pi/h_z, color='k', linestyle=':', alpha=0.3)
     ax1.axvline(x=-np.pi/h_z, color='k', linestyle=':', alpha=0.3)
+    # Set xticks in multiples of π/2h_z
+    xticks = [-np.pi/h_z, -np.pi/(2*h_z), 0, np.pi/(2*h_z), np.pi/h_z]
+    xticklabels = ['$-\\pi/h_z$', '$-\\pi/2h_z$', '$0$', '$\\pi/2h_z$', '$\\pi/h_z$']
+    ax1.set_xticks(xticks)
+    ax1.set_xticklabels(xticklabels)
     add_panel_label(ax1, 'a')
     
     for nu in range(2, 6):
         ax2.plot(k_array, bands[:, nu], color=band_colors[nu], linewidth=1.5, label=f'$\\nu={nu+1}$')
-    ax2.set_xlabel('$k$ ($\\pi/2h_z$)')
+    ax2.set_xlabel('$k$ (1/nm)')
     ax2.set_ylabel('Energy (eV)')
     ax2.legend(fontsize=9, loc='upper right')
     ax2.grid(True, alpha=0.3)
     ax2.axvline(x=0, color='k', linestyle=':', alpha=0.3)
     ax2.axvline(x=np.pi/h_z, color='k', linestyle=':', alpha=0.3)
     ax2.axvline(x=-np.pi/h_z, color='k', linestyle=':', alpha=0.3)
+    # Set xticks in multiples of π/2h_z
+    xticks = [-np.pi/h_z, -np.pi/(2*h_z), 0, np.pi/(2*h_z), np.pi/h_z]
+    xticklabels = ['$-\\pi/h_z$', '$-\\pi/2h_z$', '$0$', '$\\pi/2h_z$', '$\\pi/h_z$']
+    ax2.set_xticks(xticks)
+    ax2.set_xticklabels(xticklabels)
     add_panel_label(ax2, 'b')
     
     plt.tight_layout()
@@ -127,12 +137,17 @@ def generate_figure2():
         axes[2].plot(k_array, tex_z[:, nu], color=band_colors[nu], linewidth=1.2)
     
     for ax in axes:
-        ax.set_xlabel('$k$ ($\\pi/2h_z$)')
+        ax.set_xlabel('$k$ (1/nm)')
         ax.axhline(y=0, color='k', linestyle='-', alpha=0.3)
         ax.axvline(x=0, color='k', linestyle=':', alpha=0.3)
         ax.axvline(x=np.pi/h_z, color='k', linestyle=':', alpha=0.3)
         ax.axvline(x=-np.pi/h_z, color='k', linestyle=':', alpha=0.3)
         ax.grid(True, alpha=0.3)
+        # Set xticks in multiples of π/2h_z
+        xticks = [-np.pi/h_z, -np.pi/(2*h_z), 0, np.pi/(2*h_z), np.pi/h_z]
+        xticklabels = ['$-\\pi/h_z$', '$-\\pi/2h_z$', '$0$', '$\\pi/2h_z$', '$\\pi/h_z$']
+        ax.set_xticks(xticks)
+        ax.set_xticklabels(xticklabels)
     
     axes[0].set_ylabel('$\\langle L_r \\rangle$ ($\\hbar$)')
     axes[1].set_ylabel('$\\langle L_\\phi \\rangle$ ($\\hbar$)')
@@ -187,13 +202,18 @@ def generate_figure5():
         if col in df.columns:
             ax.plot(k, df[col], color=band_colors[nu], linewidth=1.5)
     
-    ax.set_xlabel('$k$ ($\\pi/2h_z$)')
+    ax.set_xlabel('$k$ (1/nm)')
     ax.set_ylabel('$L_z^{\\mathrm{it}}$ ($\\hbar$)')
     ax.grid(True, alpha=0.3)
     ax.axhline(y=0, color='k', linestyle='-', alpha=0.3)
     ax.axvline(x=0, color='k', linestyle=':', alpha=0.3)
     ax.axvline(x=np.pi/h_z, color='k', linestyle=':', alpha=0.3)
     ax.axvline(x=-np.pi/h_z, color='k', linestyle=':', alpha=0.3)
+    # Set xticks in multiples of π/2h_z
+    xticks = [-np.pi/h_z, -np.pi/(2*h_z), 0, np.pi/(2*h_z), np.pi/h_z]
+    xticklabels = ['$-\\pi/h_z$', '$-\\pi/2h_z$', '$0$', '$\\pi/2h_z$', '$\\pi/h_z$']
+    ax.set_xticks(xticks)
+    ax.set_xticklabels(xticklabels)
     
     plt.tight_layout()
     plt.savefig('/home/dcordova/double_helix/Figures/fig_ioamt.pdf', dpi=300, bbox_inches='tight')
