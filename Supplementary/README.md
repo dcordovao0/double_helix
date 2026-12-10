@@ -23,7 +23,7 @@ Danny Córdova, Edwin Vásconez, Ernesto Medina
 
 See `parameters.json` for the complete parameter set derived self-consistently from geometry and overlap integrals:
 
-- Geometry: a=1.0 nm, h_z=0.34 nm, Δφ=36°, φ₀=150°, z₀=0
+- Geometry: a=1.0 nm, h_z=0.34 nm, Δφ=36°, φ₀=150°, z₀=0.15
 - Overlap integrals (intra): V_ppσ=133.9 meV, V_ppπ=24.6 meV
 - Overlap integrals (inter): V_ppσ^⊥=20.0 meV, V_ppπ^⊥=10.0 meV
 - On-site energies: strand 1 (G-rich): -3.87, -3.91, -4.02 eV; strand 2 (C-rich): -4.18, -4.22, -4.33 eV
